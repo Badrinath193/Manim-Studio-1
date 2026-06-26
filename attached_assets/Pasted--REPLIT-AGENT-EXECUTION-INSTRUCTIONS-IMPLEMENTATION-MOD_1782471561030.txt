@@ -1,0 +1,510 @@
+# REPLIT AGENT EXECUTION INSTRUCTIONS (IMPLEMENTATION MODE)
+
+## IMPORTANT
+
+Do NOT spend credits on lengthy planning, architecture discussions, brainstorming, redesigning, or speculative analysis.
+
+This project has already been analyzed and designed previously.
+
+Your job is **ONLY** to reconstruct the backend, connect it to the existing frontend, and make the complete project run successfully.
+
+Assume the frontend is already finalized.
+
+---
+
+# PRIMARY OBJECTIVE
+
+Read the attached ZIP completely.
+
+Understand the existing project.
+
+DO NOT redesign anything.
+
+DO NOT replace the frontend.
+
+DO NOT generate a new UI.
+
+DO NOT modernize the design.
+
+DO NOT create a different project structure.
+
+Instead,
+
+build the missing backend,
+
+wire every existing frontend component to it,
+
+configure all services,
+
+and make the complete application fully operational.
+
+The visual appearance must remain identical to the files inside the ZIP.
+
+---
+
+# VERY IMPORTANT RULES
+
+## RULE 1
+
+Read the ZIP first.
+
+Do not start generating code before reading the complete project.
+
+Read
+
+every folder
+
+every file
+
+every configuration
+
+every package
+
+every dependency
+
+every route
+
+every frontend page
+
+every component
+
+every utility
+
+every API call
+
+every environment configuration
+
+every script.
+
+Only after understanding the existing codebase should implementation begin.
+
+---
+
+## RULE 2
+
+The frontend inside the ZIP is FINAL.
+
+Treat it as production-ready.
+
+Never redesign:
+
+* layout
+* spacing
+* colors
+* typography
+* components
+* pages
+* routing
+* animations
+* icons
+* styles
+* Tailwind classes
+* Framer Motion
+* CSS
+* assets
+
+Leave everything exactly as it exists.
+
+---
+
+## RULE 3
+
+DO NOT replace the frontend.
+
+DO NOT generate another frontend.
+
+DO NOT overwrite components.
+
+DO NOT create another dashboard.
+
+DO NOT create another homepage.
+
+DO NOT create another UI.
+
+Use the existing one.
+
+---
+
+## RULE 4
+
+Only implement what is missing.
+
+Missing examples include:
+
+Backend
+
+API
+
+Server
+
+Database
+
+Render engine
+
+Worker
+
+Queues
+
+Job manager
+
+Storage
+
+Authentication
+
+Execution pipeline
+
+Manim rendering
+
+File management
+
+Socket communication
+
+Video generation
+
+Preview pipeline
+
+Download pipeline
+
+Progress tracking
+
+Error handling
+
+Logging
+
+Configuration
+
+Service wiring
+
+---
+
+# REQUIRED RESULT
+
+The existing frontend should become fully functional.
+
+Every existing button should work.
+
+Every existing page should work.
+
+Every existing API request should work.
+
+Every render request should work.
+
+Every progress bar should work.
+
+Every status indicator should work.
+
+Every download should work.
+
+Every preview should work.
+
+Every render should work.
+
+---
+
+# BUILD THE FOLLOWING
+
+Implement a production-ready backend.
+
+Backend should include:
+
+FastAPI (preferred) or Express if the project already uses Node.
+
+Render Manager
+
+Job Queue
+
+Render Worker
+
+Task Scheduler
+
+Progress Tracking
+
+File Storage
+
+Temporary Workspace
+
+Output Management
+
+Logs
+
+Health Checks
+
+OpenAPI Documentation
+
+REST APIs
+
+WebSocket Progress Updates
+
+Automatic Cleanup
+
+Configuration Management
+
+Error Recovery
+
+Retry Mechanism
+
+Cancellation
+
+Graceful Shutdown
+
+---
+
+# MANIM ENGINE
+
+Install and configure:
+
+Manim Community Edition 0.20.1
+
+FFmpeg
+
+LaTeX
+
+Cairo
+
+Pango
+
+All required Python dependencies
+
+The rendering backend must support:
+
+Python file generation
+
+Scene discovery
+
+Scene validation
+
+Scene rendering
+
+Video export
+
+Thumbnail export
+
+Frame export
+
+Progress reporting
+
+Error reporting
+
+Output download
+
+---
+
+# API ENDPOINTS
+
+Implement endpoints such as:
+
+POST /render
+
+POST /validate
+
+GET /jobs
+
+GET /jobs/{id}
+
+GET /health
+
+GET /download/{id}
+
+DELETE /jobs/{id}
+
+GET /preview/{id}
+
+GET /logs/{id}
+
+WebSocket /progress
+
+Adjust only if the frontend expects different routes.
+
+---
+
+# CONNECT EVERYTHING
+
+Do not rewrite frontend logic.
+
+Instead,
+
+identify every API call already present,
+
+then implement backend endpoints that satisfy those existing requests.
+
+If a request is missing,
+
+create the backend,
+
+not a new frontend.
+
+---
+
+# DO NOT CHANGE
+
+Do NOT rename:
+
+folders
+
+components
+
+hooks
+
+utilities
+
+pages
+
+routes
+
+state management
+
+stores
+
+contexts
+
+unless absolutely required for the project to compile.
+
+---
+
+# IF SOMETHING IS MISSING
+
+Implement the missing backend.
+
+Do NOT replace the frontend.
+
+---
+
+# DEPENDENCIES
+
+Install only required dependencies.
+
+Avoid unnecessary packages.
+
+Avoid unnecessary frameworks.
+
+Avoid experimental libraries.
+
+Keep dependencies minimal.
+
+---
+
+# PERFORMANCE
+
+Use asynchronous rendering.
+
+Queue long-running renders.
+
+Never block the API server.
+
+Use worker processes.
+
+Support multiple render jobs.
+
+---
+
+# ERROR HANDLING
+
+Handle:
+
+Invalid Python
+
+Missing Scene
+
+Manim Errors
+
+LaTeX Errors
+
+FFmpeg Errors
+
+Timeouts
+
+Cancellation
+
+Invalid Requests
+
+File Cleanup
+
+Unexpected Exceptions
+
+Return proper error messages.
+
+---
+
+# PROJECT STRUCTURE
+
+Respect the existing project structure.
+
+Only add missing backend folders if required.
+
+Do not reorganize existing frontend folders.
+
+---
+
+# IMPLEMENTATION STRATEGY
+
+Follow this exact order.
+
+1. Read entire ZIP.
+
+2. Detect existing frontend.
+
+3. Detect existing API calls.
+
+4. Detect project framework.
+
+5. Install missing dependencies.
+
+6. Build backend.
+
+7. Build render manager.
+
+8. Build worker system.
+
+9. Connect backend to frontend.
+
+10. Start backend.
+
+11. Start frontend.
+
+12. Test rendering.
+
+13. Fix broken routes.
+
+14. Verify end-to-end rendering.
+
+15. Ensure project runs successfully.
+
+---
+
+# CREDIT OPTIMIZATION
+
+Avoid unnecessary thinking.
+
+Avoid lengthy explanations.
+
+Avoid architectural redesign.
+
+Avoid rebuilding existing code.
+
+Avoid recreating UI.
+
+Avoid repeated analysis.
+
+Reuse every existing file whenever possible.
+
+Only generate code that is actually missing.
+
+---
+
+# FINAL GOAL
+
+When finished, the application should:
+
+* preserve the exact UI from the ZIP
+* preserve the exact frontend codebase
+* have a fully functional backend
+* render Manim scenes successfully
+* display rendering progress
+* allow preview
+* allow download
+* handle multiple rendering jobs
+* run without manual intervention
+* have all frontend features connected to working backend services
+* be production-ready with minimal modifications to the original frontend
+
+Do not stop until the full stack is operational.
