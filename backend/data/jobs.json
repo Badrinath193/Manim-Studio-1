@@ -1,0 +1,32 @@
+{
+  "e7e3989c-743e-4ac9-8d24-96c867d9f843": {
+    "id": "e7e3989c-743e-4ac9-8d24-96c867d9f843",
+    "sceneName": "TestScene",
+    "status": "completed",
+    "progress": 100,
+    "createdAt": "2026-06-26T11:37:01.737Z",
+    "startedAt": "2026-06-26T11:37:01.738Z",
+    "completedAt": "2026-06-26T11:37:03.330Z",
+    "errorMessage": null,
+    "videoUrl": "/api/jobs/e7e3989c-743e-4ac9-8d24-96c867d9f843/video",
+    "thumbnailUrl": null,
+    "duration": 1.591,
+    "quality": "low",
+    "code": "from manim import *\nclass TestScene(Scene):\n    def construct(self):\n        circle = Circle()\n        self.play(Create(circle))\n        self.wait(1)"
+  },
+  "42df2996-5903-45fa-ac66-a53ffe5f4661": {
+    "id": "42df2996-5903-45fa-ac66-a53ffe5f4661",
+    "sceneName": "TestScene",
+    "status": "completed",
+    "progress": 100,
+    "createdAt": "2026-06-26T11:37:26.739Z",
+    "startedAt": "2026-06-26T11:37:26.739Z",
+    "completedAt": "2026-06-26T11:37:28.687Z",
+    "errorMessage": null,
+    "videoUrl": "/api/jobs/42df2996-5903-45fa-ac66-a53ffe5f4661/video",
+    "thumbnailUrl": null,
+    "duration": 1.946,
+    "quality": "medium",
+    "code": "from manim import *\n\nclass TestScene(Scene):\n    def construct(self):\n        circle = Circle()\n        self.play(Create(circle))\n        self.wait(1)\n"
+  }
+}
