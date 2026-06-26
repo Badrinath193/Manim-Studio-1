@@ -169,7 +169,7 @@ export default function StudioPage() {
         <h1 className="text-sm font-semibold tracking-tight">Studio</h1>
       </header>
 
-      <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
+      <div className="flex-1 flex flex-row overflow-hidden min-h-0">
         <div className="flex-1 flex flex-col min-w-0 border-r border-border">
           <div className="flex-1 p-4 relative">
             <CodeEditor 
@@ -197,7 +197,7 @@ export default function StudioPage() {
           </div>
         </div>
 
-        <div className="w-full md:w-80 bg-sidebar border-l border-border flex flex-col shrink-0 overflow-y-auto">
+        <div className="w-80 bg-sidebar border-l border-border flex flex-col shrink-0 overflow-y-auto">
           <div className="p-6 space-y-6">
             
             <div className="space-y-4">
