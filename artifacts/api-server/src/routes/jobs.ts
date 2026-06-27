@@ -195,17 +195,19 @@ del _ms
     appendLog(jobId, chunk.toString());
   });
 
+  // Allow up to 2 hours for long-form animations (e.g. 38-60 min lessons)
+  const RENDER_TIMEOUT_MS = 2 * 60 * 60 * 1000;
   const timeout = setTimeout(() => {
     proc.kill("SIGKILL");
     updateJob(jobId, {
       status: "failed",
       completedAt: new Date().toISOString(),
-      errorMessage: "Render timed out after 300s",
+      errorMessage: "Render timed out after 2 hours",
     });
-    appendLog(jobId, `[${new Date().toISOString()}] TIMEOUT\n`);
+    appendLog(jobId, `[${new Date().toISOString()}] TIMEOUT (exceeded 2h limit)\n`);
     delete runningProcesses[jobId];
     fs.rmSync(tmpDir, { recursive: true, force: true });
-  }, 300_000);
+  }, RENDER_TIMEOUT_MS);
 
   proc.on("close", (code) => {
     clearTimeout(timeout);

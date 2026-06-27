@@ -1,0 +1,1210 @@
+[2026-06-27T04:41:44.098Z] Starting render job e6f06206-9fa6-47e5-961c-270fb9579551
+[2026-06-27T04:41:44.100Z] Rendering scene: Chapter6ApplicationsOfDerivatives
+[2026-06-27T04:41:44.100Z] Command: python3 -m manim -qm --media_dir /home/runner/workspace/backend/outputs/e6f06206-9fa6-47e5-961c-270fb9579551 --output_file output --disable_caching /home/runner/workspace/backend/outputs/tmp_e6f06206-9fa6-47e5-961c-270fb9579551/scene.py Chapter6ApplicationsOfDerivatives
+Manim Community v0.20.1
+
+[06/27/26 04:41:50] INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 0: Create(RoundedRectangle), etc.:   0%|          | 0/54 [00:00<?, ?it/s]
+Animation 0: Create(RoundedRectangle), etc.:   4%|▎         | 2/54 [00:00<00:03, 13.61it/s]
+Animation 0: Create(RoundedRectangle), etc.:   7%|▋         | 4/54 [00:00<00:03, 16.57it/s]
+Animation 0: Create(RoundedRectangle), etc.:  17%|█▋        | 9/54 [00:00<00:01, 27.91it/s]
+Animation 0: Create(RoundedRectangle), etc.:  26%|██▌       | 14/54 [00:00<00:01, 33.29it/s]
+Animation 0: Create(RoundedRectangle), etc.:  37%|███▋      | 20/54 [00:00<00:00, 39.31it/s]
+Animation 0: Create(RoundedRectangle), etc.:  50%|█████     | 27/54 [00:00<00:00, 45.55it/s]
+Animation 0: Create(RoundedRectangle), etc.:  61%|██████    | 33/54 [00:00<00:00, 45.24it/s]
+Animation 0: Create(RoundedRectangle), etc.:  72%|███████▏  | 39/54 [00:01<00:00, 44.49it/s]
+Animation 0: Create(RoundedRectangle), etc.:  87%|████████▋ | 47/54 [00:01<00:00, 53.47it/s]
+Animation 0: Create(RoundedRectangle), etc.: 100%|██████████| 54/54 [00:01<00:00, 56.53it/s]
+                                                                                            
+[06/27/26 04:41:52] INFO     Animation 0 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00000.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 1: FadeIn(Text('With calculus as the key, derivatives let us measure change, understand\ncurves, and optimize real situations.')):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 1: FadeIn(Text('With calculus as the key, derivatives let us measure change, understand\ncurves, and optimize real situations.')):  25%|██▌       | 6/24 [00:00<00:00, 54.86it/s]
+Animation 1: FadeIn(Text('With calculus as the key, derivatives let us measure change, understand\ncurves, and optimize real situations.')):  50%|█████     | 12/24 [00:00<00:00, 57.46it/s]
+Animation 1: FadeIn(Text('With calculus as the key, derivatives let us measure change, understand\ncurves, and optimize real situations.')):  75%|███████▌  | 18/24 [00:00<00:00, 52.43it/s]
+Animation 1: FadeIn(Text('With calculus as the key, derivatives let us measure change, understand\ncurves, and optimize real situations.')): 100%|██████████| 24/24 [00:00<00:00, 53.00it/s]
+                                                                                                                                                                                            
+[06/27/26 04:41:53] INFO     Animation 1 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00001.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:42:02] INFO     Animation 2 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00002.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 3: FadeOut(RoundedRectangle), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 3: FadeOut(RoundedRectangle), etc.:  12%|█▏        | 2/17 [00:00<00:00, 18.95it/s]
+Animation 3: FadeOut(RoundedRectangle), etc.:  35%|███▌      | 6/17 [00:00<00:00, 27.43it/s]
+Animation 3: FadeOut(RoundedRectangle), etc.:  65%|██████▍   | 11/17 [00:00<00:00, 33.89it/s]
+Animation 3: FadeOut(RoundedRectangle), etc.:  88%|████████▊ | 15/17 [00:00<00:00, 35.94it/s]
+                                                                                             
+[06/27/26 04:42:03] INFO     Animation 3 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00003.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 4: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):   8%|▊         | 2/24 [00:00<00:01, 16.11it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):  17%|█▋        | 4/24 [00:00<00:01, 16.67it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):  25%|██▌       | 6/24 [00:00<00:01, 17.72it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):  33%|███▎      | 8/24 [00:00<00:00, 18.27it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):  42%|████▏     | 10/24 [00:00<00:00, 18.60it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 18.55it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):  58%|█████▊    | 14/24 [00:00<00:00, 18.78it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):  67%|██████▋   | 16/24 [00:00<00:00, 18.96it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):  75%|███████▌  | 18/24 [00:00<00:00, 18.87it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 20/24 [00:01<00:00, 18.69it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects):  92%|█████████▏| 22/24 [00:01<00:00, 18.84it/s]
+Animation 4: FadeIn(VGroup of 2 submobjects): 100%|██████████| 24/24 [00:01<00:00, 18.88it/s]
+                                                                                             
+[06/27/26 04:42:06] INFO     Animation 4 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00004.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:42:21] INFO     Animation 5 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00005.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 6: FadeOut(VGroup of 3 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 6: FadeOut(VGroup of 3 submobjects), etc.:  12%|█▏        | 2/17 [00:00<00:00, 15.78it/s]
+Animation 6: FadeOut(VGroup of 3 submobjects), etc.:  24%|██▎       | 4/17 [00:00<00:00, 15.05it/s]
+Animation 6: FadeOut(VGroup of 3 submobjects), etc.:  35%|███▌      | 6/17 [00:00<00:00, 14.80it/s]
+Animation 6: FadeOut(VGroup of 3 submobjects), etc.:  47%|████▋     | 8/17 [00:00<00:00, 14.87it/s]
+Animation 6: FadeOut(VGroup of 3 submobjects), etc.:  59%|█████▉    | 10/17 [00:00<00:00, 15.20it/s]
+Animation 6: FadeOut(VGroup of 3 submobjects), etc.:  71%|███████   | 12/17 [00:00<00:00, 15.24it/s]
+Animation 6: FadeOut(VGroup of 3 submobjects), etc.:  82%|████████▏ | 14/17 [00:00<00:00, 15.15it/s]
+Animation 6: FadeOut(VGroup of 3 submobjects), etc.:  94%|█████████▍| 16/17 [00:01<00:00, 15.02it/s]
+                                                                                                    
+[06/27/26 04:42:24] INFO     Animation 6 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00006.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 7: FadeIn(Circle), etc.:   0%|          | 0/33 [00:00<?, ?it/s]
+Animation 7: FadeIn(Circle), etc.:  33%|███▎      | 11/33 [00:00<00:00, 102.82it/s]
+Animation 7: FadeIn(Circle), etc.:  67%|██████▋   | 22/33 [00:00<00:00, 105.76it/s]
+Animation 7: FadeIn(Circle), etc.: 100%|██████████| 33/33 [00:00<00:00, 82.06it/s] 
+                                                                                  
+[06/27/26 04:42:25] INFO     Animation 7 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00007.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 8: FadeIn(Text('A derivative is not just a formula. It is a speedometer for any\nchanging quantity.')):   0%|          | 0/18 [00:00<?, ?it/s]
+Animation 8: FadeIn(Text('A derivative is not just a formula. It is a speedometer for any\nchanging quantity.')):  44%|████▍     | 8/18 [00:00<00:00, 74.65it/s]
+Animation 8: FadeIn(Text('A derivative is not just a formula. It is a speedometer for any\nchanging quantity.')):  94%|█████████▍| 17/18 [00:00<00:00, 77.65it/s]
+                                                                                                                                                                 
+[06/27/26 04:42:26] INFO     Animation 8 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00008.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:42:33] INFO     Animation 9 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00009.mp4'                                    
+[06/27/26 04:42:34] INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}y=f(x)\spec                        
+                             ial{dvisvgm:raw </g>} to                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/d                        
+                             4f9c364cf4b12c0.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:42:36] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part 'y=f(x)' (id:                   
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\frac{dy}{d                        
+                             x}=f'(x)\special{dvisvgm:ra                        
+                             w </g>} to                                         
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/6                        
+                             6670356340465a6.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:42:37] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             '\frac{dy}{dx}=f'(x)' (id:                         
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\left.\frac                        
+                             {dy}{dx}\right|_{x=x_0}=f'(                        
+                             x_0)\special{dvisvgm:raw                           
+                             </g>} to                                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/0                        
+                             0e4ea81a79c5c87.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:42:38] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             '\left.\frac{dy}{dx}\right|_{x=x                   
+                             _0}=f'(x_0)' (id: unique000).                      
+                             Using fallback to root group.                      
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 10: FadeOut(Circle), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 10: FadeOut(Circle), etc.:  29%|██▉       | 5/17 [00:00<00:00, 45.12it/s]
+Animation 10: FadeOut(Circle), etc.:  59%|█████▉    | 10/17 [00:00<00:00, 47.28it/s]
+Animation 10: FadeOut(Circle), etc.:  94%|█████████▍| 16/17 [00:00<00:00, 51.30it/s]
+                                                                                    
+[06/27/26 04:42:39] INFO     Animation 10 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00010.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 11: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 11: FadeIn(VGroup of 2 submobjects):  12%|█▎        | 3/24 [00:00<00:00, 24.91it/s]
+Animation 11: FadeIn(VGroup of 2 submobjects):  25%|██▌       | 6/24 [00:00<00:00, 25.38it/s]
+Animation 11: FadeIn(VGroup of 2 submobjects):  38%|███▊      | 9/24 [00:00<00:00, 24.97it/s]
+Animation 11: FadeIn(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 25.09it/s]
+Animation 11: FadeIn(VGroup of 2 submobjects):  62%|██████▎   | 15/24 [00:00<00:00, 25.00it/s]
+Animation 11: FadeIn(VGroup of 2 submobjects):  75%|███████▌  | 18/24 [00:00<00:00, 25.07it/s]
+Animation 11: FadeIn(VGroup of 2 submobjects):  88%|████████▊ | 21/24 [00:00<00:00, 24.82it/s]
+Animation 11: FadeIn(VGroup of 2 submobjects): 100%|██████████| 24/24 [00:01<00:00, 18.56it/s]
+                                                                                              
+[06/27/26 04:42:41] INFO     Animation 11 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00011.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:42:56] INFO     Animation 12 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00012.mp4'                                    
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}x=f(t),\qua                        
+                             d                                                  
+                             y=g(t)\special{dvisvgm:raw                         
+                             </g>} to                                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/a                        
+                             a3e59f594497d91.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:42:57] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part 'x=f(t),\quad                   
+                             y=g(t)' (id: unique000). Using                     
+                             fallback to root group.                            
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\frac{dy}{d                        
+                             x}=\frac{\frac{dy}{dt}}{\fr                        
+                             ac{dx}{dt}},\quad                                  
+                             \frac{dx}{dt}\ne                                   
+                             0\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/1                        
+                             a486652f38fdee8.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:42:58] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             '\frac{dy}{dx}=\frac{\frac{dy}{d                   
+                             t}}{\frac{dx}{dt}},\quad                           
+                             \frac{dx}{dt}\ne 0' (id:                           
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 13: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 13: FadeOut(VGroup of 2 submobjects), etc.:  18%|█▊        | 3/17 [00:00<00:00, 21.66it/s]
+Animation 13: FadeOut(VGroup of 2 submobjects), etc.:  35%|███▌      | 6/17 [00:00<00:00, 22.82it/s]
+Animation 13: FadeOut(VGroup of 2 submobjects), etc.:  53%|█████▎    | 9/17 [00:00<00:00, 22.23it/s]
+Animation 13: FadeOut(VGroup of 2 submobjects), etc.:  71%|███████   | 12/17 [00:00<00:00, 17.17it/s]
+Animation 13: FadeOut(VGroup of 2 submobjects), etc.:  88%|████████▊ | 15/17 [00:00<00:00, 18.61it/s]
+                                                                                                     
+[06/27/26 04:43:00] INFO     Animation 13 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00013.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 14: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 14: FadeIn(VGroup of 2 submobjects):  17%|█▋        | 4/24 [00:00<00:00, 34.07it/s]
+Animation 14: FadeIn(VGroup of 2 submobjects):  33%|███▎      | 8/24 [00:00<00:00, 27.28it/s]
+Animation 14: FadeIn(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 30.69it/s]
+Animation 14: FadeIn(VGroup of 2 submobjects):  67%|██████▋   | 16/24 [00:00<00:00, 32.88it/s]
+Animation 14: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 20/24 [00:00<00:00, 34.77it/s]
+Animation 14: FadeIn(VGroup of 2 submobjects): 100%|██████████| 24/24 [00:00<00:00, 35.84it/s]
+                                                                                              
+[06/27/26 04:43:01] INFO     Animation 14 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00014.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:43:18] INFO     Animation 15 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00015.mp4'                                    
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}r\special{d                        
+                             visvgm:raw </g>} to                                
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/5                        
+                             ba267b0888ece12.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:43:19] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part 'r' (id:                        
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}A=\pi                              
+                             r^2\special{dvisvgm:raw                            
+                             </g>} to                                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/a                        
+                             840393f1f3f19af.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:43:20] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part 'A=\pi r^2'                     
+                             (id: unique000). Using fallback                    
+                             to root group.                                     
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\frac{dA}{d                        
+                             r}=2\pi                                            
+                             r\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/b                        
+                             1d385e7920c5127.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+                    ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             '\frac{dA}{dr}=2\pi r' (id:                        
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}r=5\Rightar                        
+                             row                                                
+                             \frac{dA}{dr}=10\pi\;\text{                        
+                             cm}^2/\text{cm}\special{dvi                        
+                             svgm:raw </g>} to                                  
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/b                        
+                             e074e64245ae48c.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:43:21] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'r=5\Rightarrow                                    
+                             \frac{dA}{dr}=10\pi\;\text{cm}^2                   
+                             /\text{cm}' (id: unique000).                       
+                             Using fallback to root group.                      
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 16: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 16: FadeOut(VGroup of 2 submobjects), etc.:  18%|█▊        | 3/17 [00:00<00:00, 27.09it/s]
+Animation 16: FadeOut(VGroup of 2 submobjects), etc.:  35%|███▌      | 6/17 [00:00<00:00, 27.17it/s]
+Animation 16: FadeOut(VGroup of 2 submobjects), etc.:  59%|█████▉    | 10/17 [00:00<00:00, 29.44it/s]
+Animation 16: FadeOut(VGroup of 2 submobjects), etc.:  82%|████████▏ | 14/17 [00:00<00:00, 32.02it/s]
+                                                                                                     
+[06/27/26 04:43:23] INFO     Animation 16 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00016.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 17: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 17: FadeIn(VGroup of 2 submobjects):  21%|██        | 5/24 [00:00<00:00, 47.80it/s]
+Animation 17: FadeIn(VGroup of 2 submobjects):  54%|█████▍    | 13/24 [00:00<00:00, 64.66it/s]
+Animation 17: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 20/24 [00:00<00:00, 65.96it/s]
+                                                                                              
+[06/27/26 04:43:24] INFO     Animation 17 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00017.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:43:42] INFO     Animation 18 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00018.mp4'                                    
+                    ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part 'A=\pi r^2'                     
+                             (id: unique000). Using fallback                    
+                             to root group.                                     
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\frac{dA}{d                        
+                             t}=\frac{dA}{dr}\cdot\frac{                        
+                             dr}{dt}=2\pi                                       
+                             r\frac{dr}{dt}\special{dvis                        
+                             vgm:raw </g>} to                                   
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/a                        
+                             170c5bc11710116.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:43:43] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             '\frac{dA}{dt}=\frac{dA}{dr}\cdo                   
+                             t\frac{dr}{dt}=2\pi                                
+                             r\frac{dr}{dt}' (id: unique000).                   
+                             Using fallback to root group.                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}r=10,\;\fra                        
+                             c{dr}{dt}=4\Rightarrow                             
+                             \frac{dA}{dt}=80\pi\special                        
+                             {dvisvgm:raw </g>} to                              
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/8                        
+                             819576295125025.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:43:44] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'r=10,\;\frac{dr}{dt}=4\Rightarr                   
+                             ow \frac{dA}{dt}=80\pi' (id:                       
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 19: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 19: FadeOut(VGroup of 2 submobjects), etc.:  29%|██▉       | 5/17 [00:00<00:00, 48.21it/s]
+Animation 19: FadeOut(VGroup of 2 submobjects), etc.:  65%|██████▍   | 11/17 [00:00<00:00, 50.98it/s]
+Animation 19: FadeOut(VGroup of 2 submobjects), etc.: 100%|██████████| 17/17 [00:00<00:00, 52.00it/s]
+                                                                                                     
+[06/27/26 04:43:45] INFO     Animation 19 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00019.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 20: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 20: FadeIn(VGroup of 2 submobjects):  25%|██▌       | 6/24 [00:00<00:00, 50.67it/s]
+Animation 20: FadeIn(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 47.17it/s]
+Animation 20: FadeIn(VGroup of 2 submobjects):  71%|███████   | 17/24 [00:00<00:00, 45.58it/s]
+Animation 20: FadeIn(VGroup of 2 submobjects):  92%|█████████▏| 22/24 [00:00<00:00, 44.60it/s]
+                                                                                              
+[06/27/26 04:43:46] INFO     Animation 20 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00020.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:44:07] INFO     Animation 21 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00021.mp4'                                    
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}x\special{d                        
+                             visvgm:raw </g>} to                                
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/b                        
+                             dbd54e1f23b9d16.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+                    ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part 'x' (id:                        
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}V=x^3,\quad                        
+                             S=6x^2\special{dvisvgm:raw                         
+                             </g>} to                                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/0                        
+                             db2dbfe4e8d6437.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:44:08] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part 'V=x^3,\quad                    
+                             S=6x^2' (id: unique000). Using                     
+                             fallback to root group.                            
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\frac{dV}{d                        
+                             t}=3x^2\frac{dx}{dt}=9\spec                        
+                             ial{dvisvgm:raw </g>} to                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/6                        
+                             dab79474abcd5e2.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:44:09] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             '\frac{dV}{dt}=3x^2\frac{dx}{dt}                   
+                             =9' (id: unique000). Using                         
+                             fallback to root group.                            
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\frac{dx}{d                        
+                             t}=\frac{3}{x^2}\special{dv                        
+                             isvgm:raw </g>} to                                 
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/b                        
+                             436c119905a504f.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+                    ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             '\frac{dx}{dt}=\frac{3}{x^2}'                      
+                             (id: unique000). Using fallback                    
+                             to root group.                                     
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\frac{dS}{d                        
+                             t}=12x\frac{dx}{dt}=\frac{3                        
+                             6}{x}\special{dvisvgm:raw                          
+                             </g>} to                                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/0                        
+                             d3679adf1a934ab.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:44:10] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             '\frac{dS}{dt}=12x\frac{dx}{dt}=                   
+                             \frac{36}{x}' (id: unique000).                     
+                             Using fallback to root group.                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}x=10\Righta                        
+                             rrow                                               
+                             \frac{dS}{dt}=3.6\;\text{cm                        
+                             }^2/s\special{dvisvgm:raw                          
+                             </g>} to                                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/d                        
+                             c278f425500c88c.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:44:11] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'x=10\Rightarrow                                   
+                             \frac{dS}{dt}=3.6\;\text{cm}^2/s                   
+                             ' (id: unique000). Using                           
+                             fallback to root group.                            
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 22: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 22: FadeOut(VGroup of 2 submobjects), etc.:  24%|██▎       | 4/17 [00:00<00:00, 32.90it/s]
+Animation 22: FadeOut(VGroup of 2 submobjects), etc.:  47%|████▋     | 8/17 [00:00<00:00, 34.80it/s]
+Animation 22: FadeOut(VGroup of 2 submobjects), etc.:  71%|███████   | 12/17 [00:00<00:00, 35.88it/s]
+Animation 22: FadeOut(VGroup of 2 submobjects), etc.:  94%|█████████▍| 16/17 [00:00<00:00, 36.91it/s]
+                                                                                                     
+[06/27/26 04:44:12] INFO     Animation 22 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00022.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 23: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 23: FadeIn(VGroup of 2 submobjects):  25%|██▌       | 6/24 [00:00<00:00, 51.31it/s]
+Animation 23: FadeIn(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 48.80it/s]
+Animation 23: FadeIn(VGroup of 2 submobjects):  75%|███████▌  | 18/24 [00:00<00:00, 49.79it/s]
+Animation 23: FadeIn(VGroup of 2 submobjects): 100%|██████████| 24/24 [00:00<00:00, 50.28it/s]
+                                                                                              
+[06/27/26 04:44:13] INFO     Animation 23 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00023.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:44:36] INFO     Animation 24 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00024.mp4'                                    
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}x\downarrow                        
+                             \special{dvisvgm:raw </g>}                         
+                             to                                                 
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/3                        
+                             038fd33281ef282.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+                    ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part 'x\downarrow'                   
+                             (id: unique000). Using fallback                    
+                             to root group.                                     
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}y\uparrow\s                        
+                             pecial{dvisvgm:raw </g>} to                        
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/5                        
+                             8520cef6e4b274c.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:44:37] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part 'y\uparrow'                     
+                             (id: unique000). Using fallback                    
+                             to root group.                                     
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}\frac{dx}{d                        
+                             t}=-3,\quad                                        
+                             \frac{dy}{dt}=2\special{dvi                        
+                             svgm:raw </g>} to                                  
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/b                        
+                             2b8f30030c4bc74.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+                    ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             '\frac{dx}{dt}=-3,\quad                            
+                             \frac{dy}{dt}=2' (id:                              
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}P=2(x+y)\Ri                        
+                             ghtarrow                                           
+                             \frac{dP}{dt}=2\left(\frac{                        
+                             dx}{dt}+\frac{dy}{dt}\right                        
+                             )=-2\special{dvisvgm:raw                           
+                             </g>} to                                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/3                        
+                             d58af9378ffc21f.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:44:38] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'P=2(x+y)\Rightarrow                               
+                             \frac{dP}{dt}=2\left(\frac{dx}{d                   
+                             t}+\frac{dy}{dt}\right)=-2' (id:                   
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}A=xy\Righta                        
+                             rrow                                               
+                             \frac{dA}{dt}=y\frac{dx}{dt                        
+                             }+x\frac{dy}{dt}\special{dv                        
+                             isvgm:raw </g>} to                                 
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/3                        
+                             ef47f46de648a63.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:44:39] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'A=xy\Rightarrow                                   
+                             \frac{dA}{dt}=y\frac{dx}{dt}+x\f                   
+                             rac{dy}{dt}' (id: unique000).                      
+                             Using fallback to root group.                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}x=10,y=6\Ri                        
+                             ghtarrow                                           
+                             \frac{dA}{dt}=2\;\text{cm}^                        
+                             2/\text{min}\special{dvisvg                        
+                             m:raw </g>} to                                     
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/2                        
+                             99c218852092fbd.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+                    ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'x=10,y=6\Rightarrow                               
+                             \frac{dA}{dt}=2\;\text{cm}^2/\te                   
+                             xt{min}' (id: unique000). Using                    
+                             fallback to root group.                            
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 25: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 25: FadeOut(VGroup of 2 submobjects), etc.:  18%|█▊        | 3/17 [00:00<00:00, 29.03it/s]
+Animation 25: FadeOut(VGroup of 2 submobjects), etc.:  47%|████▋     | 8/17 [00:00<00:00, 36.57it/s]
+Animation 25: FadeOut(VGroup of 2 submobjects), etc.:  76%|███████▋  | 13/17 [00:00<00:00, 38.78it/s]
+                                                                                                     
+[06/27/26 04:44:40] INFO     Animation 25 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00025.mp4'                                    
+[06/27/26 04:44:41] INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 26: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 26: FadeIn(VGroup of 2 submobjects):  21%|██        | 5/24 [00:00<00:00, 39.70it/s]
+Animation 26: FadeIn(VGroup of 2 submobjects):  38%|███▊      | 9/24 [00:00<00:00, 38.98it/s]
+Animation 26: FadeIn(VGroup of 2 submobjects):  54%|█████▍    | 13/24 [00:00<00:00, 35.65it/s]
+Animation 26: FadeIn(VGroup of 2 submobjects):  71%|███████   | 17/24 [00:00<00:00, 36.41it/s]
+Animation 26: FadeIn(VGroup of 2 submobjects):  92%|█████████▏| 22/24 [00:00<00:00, 38.73it/s]
+                                                                                              
+[06/27/26 04:44:42] INFO     Animation 26 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00026.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:45:03] INFO     Animation 27 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00027.mp4'                                    
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}MC=C'(x),\q                        
+                             quad                                               
+                             MR=R'(x)\special{dvisvgm:ra                        
+                             w </g>} to                                         
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/7                        
+                             a2d4f19baed8d8e.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:45:04] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'MC=C'(x),\qquad MR=R'(x)' (id:                    
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}C(x)=0.005x                        
+                             ^3-0.02x^2+30x+5000\special                        
+                             {dvisvgm:raw </g>} to                              
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/a                        
+                             6daa2d535496f7e.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+                    ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'C(x)=0.005x^3-0.02x^2+30x+5000'                   
+                             (id: unique000). Using fallback                    
+                             to root group.                                     
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}C'(3)=30.01                        
+                             5\approx                                           
+                             30.02\special{dvisvgm:raw                          
+                             </g>} to                                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/d                        
+                             6388f181bff838a.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:45:05] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'C'(3)=30.015\approx 30.02' (id:                   
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}R(x)=3x^2+3                        
+                             6x+5\Rightarrow                                    
+                             R'(5)=66\special{dvisvgm:ra                        
+                             w </g>} to                                         
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/c                        
+                             7da75e91f5a953d.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+                    ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'R(x)=3x^2+36x+5\Rightarrow                        
+                             R'(5)=66' (id: unique000). Using                   
+                             fallback to root group.                            
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 28: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 28: FadeOut(VGroup of 2 submobjects), etc.:  18%|█▊        | 3/17 [00:00<00:00, 27.91it/s]
+Animation 28: FadeOut(VGroup of 2 submobjects), etc.:  41%|████      | 7/17 [00:00<00:00, 30.27it/s]
+Animation 28: FadeOut(VGroup of 2 submobjects), etc.:  65%|██████▍   | 11/17 [00:00<00:00, 31.21it/s]
+Animation 28: FadeOut(VGroup of 2 submobjects), etc.:  88%|████████▊ | 15/17 [00:00<00:00, 32.59it/s]
+                                                                                                     
+[06/27/26 04:45:07] INFO     Animation 28 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00028.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 29: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 29: FadeIn(VGroup of 2 submobjects):  17%|█▋        | 4/24 [00:00<00:00, 34.12it/s]
+Animation 29: FadeIn(VGroup of 2 submobjects):  33%|███▎      | 8/24 [00:00<00:00, 33.22it/s]
+Animation 29: FadeIn(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 33.17it/s]
+Animation 29: FadeIn(VGroup of 2 submobjects):  67%|██████▋   | 16/24 [00:00<00:00, 33.41it/s]
+Animation 29: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 20/24 [00:00<00:00, 25.98it/s]
+Animation 29: FadeIn(VGroup of 2 submobjects): 100%|██████████| 24/24 [00:00<00:00, 28.03it/s]
+                                                                                              
+[06/27/26 04:45:08] INFO     Animation 29 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00029.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:45:29] INFO     Animation 30 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00030.mp4'                                    
+[06/27/26 04:45:30] INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 31: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 31: FadeOut(VGroup of 2 submobjects), etc.:  18%|█▊        | 3/17 [00:00<00:00, 22.43it/s]
+Animation 31: FadeOut(VGroup of 2 submobjects), etc.:  35%|███▌      | 6/17 [00:00<00:00, 24.15it/s]
+Animation 31: FadeOut(VGroup of 2 submobjects), etc.:  53%|█████▎    | 9/17 [00:00<00:00, 24.20it/s]
+Animation 31: FadeOut(VGroup of 2 submobjects), etc.:  71%|███████   | 12/17 [00:00<00:00, 25.00it/s]
+Animation 31: FadeOut(VGroup of 2 submobjects), etc.:  88%|████████▊ | 15/17 [00:00<00:00, 24.36it/s]
+                                                                                                     
+[06/27/26 04:45:31] INFO     Animation 31 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00031.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 32: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 32: FadeIn(VGroup of 2 submobjects):  12%|█▎        | 3/24 [00:00<00:00, 21.80it/s]
+Animation 32: FadeIn(VGroup of 2 submobjects):  25%|██▌       | 6/24 [00:00<00:00, 21.67it/s]
+Animation 32: FadeIn(VGroup of 2 submobjects):  38%|███▊      | 9/24 [00:00<00:00, 22.55it/s]
+Animation 32: FadeIn(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 22.52it/s]
+Animation 32: FadeIn(VGroup of 2 submobjects):  62%|██████▎   | 15/24 [00:00<00:00, 22.11it/s]
+Animation 32: FadeIn(VGroup of 2 submobjects):  75%|███████▌  | 18/24 [00:00<00:00, 22.13it/s]
+Animation 32: FadeIn(VGroup of 2 submobjects):  88%|████████▊ | 21/24 [00:00<00:00, 22.33it/s]
+Animation 32: FadeIn(VGroup of 2 submobjects): 100%|██████████| 24/24 [00:01<00:00, 22.00it/s]
+                                                                                              
+[06/27/26 04:45:34] INFO     Animation 32 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00032.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:45:55] INFO     Animation 33 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00033.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 34: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 34: FadeOut(VGroup of 2 submobjects), etc.:  18%|█▊        | 3/17 [00:00<00:00, 21.07it/s]
+Animation 34: FadeOut(VGroup of 2 submobjects), etc.:  35%|███▌      | 6/17 [00:00<00:00, 20.90it/s]
+Animation 34: FadeOut(VGroup of 2 submobjects), etc.:  53%|█████▎    | 9/17 [00:00<00:00, 20.57it/s]
+Animation 34: FadeOut(VGroup of 2 submobjects), etc.:  71%|███████   | 12/17 [00:00<00:00, 20.57it/s]
+Animation 34: FadeOut(VGroup of 2 submobjects), etc.:  88%|████████▊ | 15/17 [00:00<00:00, 20.81it/s]
+                                                                                                     
+[06/27/26 04:45:57] INFO     Animation 34 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00034.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 35: FadeIn(Circle), etc.:   0%|          | 0/33 [00:00<?, ?it/s]
+Animation 35: FadeIn(Circle), etc.:  33%|███▎      | 11/33 [00:00<00:00, 101.43it/s]
+Animation 35: FadeIn(Circle), etc.:  67%|██████▋   | 22/33 [00:00<00:00, 97.14it/s] 
+Animation 35: FadeIn(Circle), etc.: 100%|██████████| 33/33 [00:00<00:00, 98.68it/s]
+                                                                                   
+[06/27/26 04:45:58] INFO     Animation 35 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00035.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 36: FadeIn(Text('The derivative sign tells whether the graph is climbing, falling,\nor flat.')):   0%|          | 0/18 [00:00<?, ?it/s]
+Animation 36: FadeIn(Text('The derivative sign tells whether the graph is climbing, falling,\nor flat.')):  44%|████▍     | 8/18 [00:00<00:00, 72.80it/s]
+Animation 36: FadeIn(Text('The derivative sign tells whether the graph is climbing, falling,\nor flat.')):  89%|████████▉ | 16/18 [00:00<00:00, 69.04it/s]
+                                                                                                                                                          
+                    INFO     Animation 36 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00036.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:46:06] INFO     Animation 37 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00037.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 38: FadeOut(Circle), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 38: FadeOut(Circle), etc.:  35%|███▌      | 6/17 [00:00<00:00, 55.25it/s]
+Animation 38: FadeOut(Circle), etc.:  71%|███████   | 12/17 [00:00<00:00, 53.58it/s]
+                                                                                    
+[06/27/26 04:46:07] INFO     Animation 38 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00038.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 39: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 39: FadeIn(VGroup of 2 submobjects):  17%|█▋        | 4/24 [00:00<00:00, 32.14it/s]
+Animation 39: FadeIn(VGroup of 2 submobjects):  33%|███▎      | 8/24 [00:00<00:00, 32.07it/s]
+Animation 39: FadeIn(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 31.39it/s]
+Animation 39: FadeIn(VGroup of 2 submobjects):  67%|██████▋   | 16/24 [00:00<00:00, 31.22it/s]
+Animation 39: FadeIn(VGroup of 2 submobjects):  83%|████████▎ | 20/24 [00:00<00:00, 31.84it/s]
+Animation 39: FadeIn(VGroup of 2 submobjects): 100%|██████████| 24/24 [00:00<00:00, 31.06it/s]
+                                                                                              
+[06/27/26 04:46:08] INFO     Animation 39 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00039.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:46:28] INFO     Animation 40 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00040.mp4'                                    
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}x_1<x_2\Rig                        
+                             htarrow                                            
+                             f(x_1)<f(x_2)\special{dvisv                        
+                             gm:raw </g>} to                                    
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/4                        
+                             1009b9637cd8411.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:46:29] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'x_1<x_2\Rightarrow                                
+                             f(x_1)<f(x_2)' (id: unique000).                    
+                             Using fallback to root group.                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}x_1<x_2\Rig                        
+                             htarrow                                            
+                             f(x_1)>f(x_2)\special{dvisv                        
+                             gm:raw </g>} to                                    
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/5                        
+                             20bc11641c74ae5.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:46:30] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part                                 
+                             'x_1<x_2\Rightarrow                                
+                             f(x_1)>f(x_2)' (id: unique000).                    
+                             Using fallback to root group.                      
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}f(x)=c\spec                        
+                             ial{dvisvgm:raw </g>} to                           
+                             /home/runner/workspace/back                        
+                             end/outputs/e6f06206-9fa6-4                        
+                             7e5-961c-270fb9579551/Tex/f                        
+                             0a92915593e6c66.tex                                
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: Unparsed material at end of special ignored.
+warning: Unparsed material at end of special ignored.
+[06/27/26 04:46:31] ERROR    MathTex: Could not find SVG      tex_mobject.py:532
+                             group for tex part 'f(x)=c' (id:                   
+                             unique000). Using fallback to                      
+                             root group.                                        
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 41: FadeOut(VGroup of 2 submobjects), etc.:   0%|          | 0/17 [00:00<?, ?it/s]
+Animation 41: FadeOut(VGroup of 2 submobjects), etc.:  18%|█▊        | 3/17 [00:00<00:00, 29.39it/s]
+Animation 41: FadeOut(VGroup of 2 submobjects), etc.:  41%|████      | 7/17 [00:00<00:00, 30.25it/s]
+Animation 41: FadeOut(VGroup of 2 submobjects), etc.:  65%|██████▍   | 11/17 [00:00<00:00, 29.16it/s]
+Animation 41: FadeOut(VGroup of 2 submobjects), etc.:  88%|████████▊ | 15/17 [00:00<00:00, 29.48it/s]
+                                                                                                     
+[06/27/26 04:46:32] INFO     Animation 41 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00041.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 42: FadeIn(VGroup of 2 submobjects):   0%|          | 0/24 [00:00<?, ?it/s]
+Animation 42: FadeIn(VGroup of 2 submobjects):  25%|██▌       | 6/24 [00:00<00:00, 57.26it/s]
+Animation 42: FadeIn(VGroup of 2 submobjects):  50%|█████     | 12/24 [00:00<00:00, 54.98it/s]
+Animation 42: FadeIn(VGroup of 2 submobjects):  75%|███████▌  | 18/24 [00:00<00:00, 51.35it/s]
+Animation 42: FadeIn(VGroup of 2 submobjects): 100%|██████████| 24/24 [00:00<00:00, 44.92it/s]
+                                                                                              
+[06/27/26 04:46:33] INFO     Animation 42 : Partial     scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/e6f06206-9fa                         
+                             6-47e5-961c-270fb9579551/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Appl                         
+                             icationsOfDerivatives/unca                         
+                             ched_00042.mp4'                                    
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[2026-06-27T04:46:44.138Z] TIMEOUT
+[2026-06-27T04:46:44.166Z] FAILED with exit code null

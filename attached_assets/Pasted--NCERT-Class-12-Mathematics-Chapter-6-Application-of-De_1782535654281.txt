@@ -1,0 +1,793 @@
+"""
+NCERT Class 12 Mathematics - Chapter 6: Application of Derivatives
+Full-length premium Manim lesson code.
+
+Designed as a single Manim file and a single main Scene.
+Target video duration: 38-60 minutes depending on --quality and PACE.
+
+Render command:
+    manim -pqh application_derivatives_full_length_manim.py Chapter6ApplicationsOfDerivatives
+
+For faster preview:
+    manim -pql application_derivatives_full_length_manim.py Chapter6ApplicationsOfDerivatives
+
+Notes:
+- This script intentionally avoids dense page-copying from the PDF.
+- It teaches the core chapter: rate of change, related rates, monotonicity,
+  local maxima/minima, derivative tests, absolute extrema on closed intervals,
+  and applied optimization.
+- Exercises are omitted except for selected solved model examples.
+- Layout helpers scale and wrap objects into safe regions to avoid overlaps.
+"""
+
+from manim import *
+import numpy as np
+import textwrap
+
+# ----------------------------
+# Global render configuration
+# ----------------------------
+config.pixel_width = 1920
+config.pixel_height = 1080
+config.frame_width = 16
+config.frame_height = 9
+config.background_color = "#05070D"
+
+# Increase to slow the full lesson, decrease for a shorter version.
+# PACE=2.2 gives roughly 38-45 minutes on a standard render. Use 3.0 for nearly 60 minutes.
+PACE = 2.2
+
+
+class Chapter6ApplicationsOfDerivatives(Scene):
+    """Single-scene, full chapter explanatory lesson."""
+
+    def setup(self):
+        self.accent = BLUE_C
+        self.gold = GOLD_B
+        self.green = GREEN_B
+        self.red = RED_C
+        self.panel = "#0D1220"
+        self.panel2 = "#111827"
+        self.muted = "#9CA3AF"
+        self.white = "#F8FAFC"
+        self.font = "DejaVu Sans"
+
+    # ----------------------------
+    # Core layout utilities
+    # ----------------------------
+    def safe_title(self, text, subtitle=None):
+        title = Text(text, font=self.font, weight=BOLD, color=self.white, font_size=38)
+        title.to_edge(UP, buff=0.28)
+        line = Line(LEFT * 7.35, RIGHT * 7.35, stroke_width=2, color=self.accent).next_to(title, DOWN, buff=0.12)
+        group = VGroup(title, line)
+        if subtitle:
+            sub = Text(subtitle, font=self.font, color=self.muted, font_size=20)
+            sub.next_to(line, DOWN, buff=0.10)
+            group.add(sub)
+        return group
+
+    def fit(self, mob, width=14.2, height=6.6):
+        if mob.width > width:
+            mob.scale_to_fit_width(width)
+        if mob.height > height:
+            mob.scale_to_fit_height(height)
+        return mob
+
+    def wrap_text(self, text, width=62):
+        return "\n".join(textwrap.wrap(text, width=width, break_long_words=False))
+
+    def paragraph(self, text, font_size=25, color=None, width=62, line_spacing=0.8):
+        return Text(
+            self.wrap_text(text, width),
+            font=self.font,
+            font_size=font_size,
+            color=color or self.white,
+            line_spacing=line_spacing,
+        )
+
+    def bullet_list(self, items, font_size=24, width=58, color=None, gap=0.22):
+        mobs = []
+        for item in items:
+            bullet = Text("•", font=self.font, color=self.accent, font_size=font_size + 4)
+            txt = self.paragraph(item, font_size=font_size, color=color or self.white, width=width)
+            row = VGroup(bullet, txt).arrange(RIGHT, aligned_edge=UP, buff=0.18)
+            mobs.append(row)
+        vg = VGroup(*mobs).arrange(DOWN, aligned_edge=LEFT, buff=gap)
+        return vg
+
+    def formula(self, tex, font_size=38, color=None):
+        mob = MathTex(tex, font_size=font_size, color=color or self.white)
+        return mob
+
+    def card(self, mob, width=14.0, height=None, color=None, pad=0.28, stroke=None):
+        if height is None:
+            height = mob.height + 2 * pad
+        box = RoundedRectangle(
+            width=width,
+            height=height,
+            corner_radius=0.16,
+            fill_color=color or self.panel,
+            fill_opacity=0.92,
+            stroke_color=stroke or self.accent,
+            stroke_width=1.5,
+        )
+        mob.move_to(box.get_center())
+        return VGroup(box, mob)
+
+    def two_col(self, left, right, widths=(6.8, 6.8), buff=0.55):
+        self.fit(left, width=widths[0], height=6.2)
+        self.fit(right, width=widths[1], height=6.2)
+        group = VGroup(left, right).arrange(RIGHT, buff=buff, aligned_edge=UP)
+        group.move_to(DOWN * 0.35)
+        return group
+
+    def play_slide(self, title, content, subtitle=None, wait=12, fade=True):
+        if fade:
+            self.clear_scene()
+        header = self.safe_title(title, subtitle)
+        self.add(header)
+        self.fit(content, width=14.4, height=6.35)
+        content.move_to(DOWN * 0.45)
+        self.play(FadeIn(content, shift=DOWN * 0.18), run_time=0.8)
+        self.wait(wait * PACE)
+        return content
+
+    def clear_scene(self):
+        if len(self.mobjects) > 0:
+            self.play(*[FadeOut(mob) for mob in self.mobjects], run_time=0.55)
+
+    def section_break(self, number, title, subtitle, wait=8):
+        self.clear_scene()
+        num = Text(number, font=self.font, weight=BOLD, font_size=60, color=self.accent)
+        main = Text(title, font=self.font, weight=BOLD, font_size=54, color=self.white)
+        sub = self.paragraph(subtitle, font_size=24, color=self.muted, width=66)
+        group = VGroup(num, main, sub).arrange(DOWN, buff=0.28)
+        glow = Circle(radius=2.5, color=self.accent, stroke_opacity=0.25).set_fill(self.accent, opacity=0.08)
+        glow.move_to(group.get_center())
+        self.play(FadeIn(glow), Write(num), FadeIn(main, shift=UP * 0.2), run_time=1.1)
+        self.play(FadeIn(sub), run_time=0.6)
+        self.wait(wait * PACE)
+
+    # ----------------------------
+    # Graph / diagram utilities
+    # ----------------------------
+    def make_axes(self, x_range=(-4, 4, 1), y_range=(-4, 8, 2), width=6.6, height=4.2):
+        axes = Axes(
+            x_range=x_range,
+            y_range=y_range,
+            x_length=width,
+            y_length=height,
+            axis_config={"color": GREY_B, "stroke_width": 2, "include_tip": True},
+            tips=True,
+        )
+        return axes
+
+    def mini_sign_table(self, rows, headers=("Interval", "sign f'(x)", "nature"), font_size=20):
+        table = Table(
+            [list(r) for r in rows],
+            col_labels=[Text(h, font=self.font, font_size=font_size, color=self.white) for h in headers],
+            include_outer_lines=True,
+            line_config={"stroke_color": GREY_B, "stroke_width": 1},
+            element_to_mobject=lambda s: Text(str(s), font=self.font, font_size=font_size, color=self.white),
+        )
+        table.scale(0.72)
+        return table
+
+    # ----------------------------
+    # Main construct
+    # ----------------------------
+    def construct(self):
+        self.opening()
+        self.chapter_map()
+        self.rate_of_change_section()
+        self.monotonicity_section()
+        self.maxima_minima_section()
+        self.closed_interval_section()
+        self.applied_examples_section()
+        self.final_summary()
+        self.clear_scene()
+
+    # ----------------------------
+    # Opening and roadmap
+    # ----------------------------
+    def opening(self):
+        self.clear_scene()
+        title = Text("Application of Derivatives", font=self.font, weight=BOLD, font_size=64, color=self.white)
+        chap = Text("Class 12 Mathematics • Chapter 6", font=self.font, font_size=28, color=self.accent)
+        quote = self.paragraph(
+            "With calculus as the key, derivatives let us measure change, understand curves, and optimize real situations.",
+            font_size=24,
+            color=self.muted,
+            width=74,
+        )
+        group = VGroup(chap, title, quote).arrange(DOWN, buff=0.38)
+        group.move_to(ORIGIN)
+        border = RoundedRectangle(width=14.4, height=7.2, corner_radius=0.25, stroke_color=self.accent, stroke_width=2)
+        border.set_fill(self.panel, opacity=0.35)
+        self.play(Create(border), FadeIn(chap, shift=UP * 0.15), Write(title), run_time=1.8)
+        self.play(FadeIn(quote), run_time=0.8)
+        self.wait(10 * PACE)
+
+    def chapter_map(self):
+        items = [
+            "Rate of change: dy/dx, dy/dt, related rates, and marginal cost/revenue.",
+            "Increasing and decreasing functions: how the sign of f'(x) controls the motion of a graph.",
+            "Local maxima and minima: critical points, first derivative test, and second derivative test.",
+            "Absolute maximum and minimum on closed intervals: the endpoint + critical point method.",
+            "Applied optimization: boxes, profit, nearest distance, tanks, shadows, and motion.",
+        ]
+        content = self.card(self.bullet_list(items, font_size=24, width=70), width=14.2, pad=0.4)
+        self.play_slide("What this full lesson will cover", content, "Exercises are skipped; only selected model examples are solved.", wait=18)
+
+    # ----------------------------
+    # Section 6.2 Rate of Change
+    # ----------------------------
+    def rate_of_change_section(self):
+        self.section_break("6.2", "Rate of Change of Quantities", "A derivative is not just a formula. It is a speedometer for any changing quantity.", wait=9)
+
+        left = self.bullet_list([
+            "If y = f(x), then dy/dx is the instantaneous rate at which y changes with respect to x.",
+            "At x = x0, the number f'(x0) gives the exact rate at that instant.",
+            "Positive derivative means y is increasing as x increases; negative derivative means y is decreasing.",
+        ], font_size=23, width=48)
+        right = VGroup(
+            self.formula(r"y=f(x)", 42),
+            self.formula(r"\frac{dy}{dx}=f'(x)", 48, self.gold),
+            self.formula(r"\left.\frac{dy}{dx}\right|_{x=x_0}=f'(x_0)", 42),
+        ).arrange(DOWN, buff=0.45)
+        content = self.two_col(self.card(left, width=6.9), self.card(right, width=6.7), widths=(6.6, 6.3))
+        self.play_slide("The derivative as an instantaneous rate", content, wait=18)
+
+        body = VGroup(
+            self.paragraph("When x and y both depend on time t, compare their rates through the Chain Rule.", font_size=26, width=70),
+            self.formula(r"x=f(t),\quad y=g(t)", 38),
+            self.formula(r"\frac{dy}{dx}=\frac{\frac{dy}{dt}}{\frac{dx}{dt}},\quad \frac{dx}{dt}\ne 0", 46, self.gold),
+            self.paragraph("This is the main engine behind related-rates problems.", font_size=24, color=self.muted, width=68),
+        ).arrange(DOWN, buff=0.38)
+        self.play_slide("The related-rates engine", self.card(body, width=14.0, pad=0.38), wait=20)
+
+        # Circle area example with diagram
+        circle = Circle(radius=1.3, color=self.accent, stroke_width=4).set_fill(self.accent, opacity=0.09)
+        radius = Line(circle.get_center(), circle.point_at_angle(PI/4), color=self.gold, stroke_width=4)
+        rlabel = MathTex("r", font_size=34, color=self.gold).next_to(radius, RIGHT, buff=0.08)
+        diag = VGroup(circle, radius, rlabel)
+        eqs = VGroup(
+            Text("Example: area of a circle", font=self.font, weight=BOLD, font_size=28, color=self.white),
+            self.formula(r"A=\pi r^2", 42),
+            self.formula(r"\frac{dA}{dr}=2\pi r", 42, self.gold),
+            self.formula(r"r=5\Rightarrow \frac{dA}{dr}=10\pi\;\text{cm}^2/\text{cm}", 34),
+        ).arrange(DOWN, buff=0.28)
+        content = self.two_col(self.card(diag, width=5.7, height=4.8), self.card(eqs, width=7.6, height=4.8), widths=(5.3, 7.4))
+        self.play_slide("Model Example 1: simple rate with respect to radius", content, wait=22)
+
+        # Lake wave
+        waves = VGroup(*[Circle(radius=r, color=self.accent, stroke_width=2).set_opacity(0.35) for r in [0.7, 1.15, 1.6, 2.05]])
+        dot = Dot(ORIGIN, color=self.gold)
+        diag = VGroup(waves, dot)
+        eqs = VGroup(
+            Text("Circular wave expanding", font=self.font, weight=BOLD, font_size=27, color=self.white),
+            self.formula(r"A=\pi r^2", 38),
+            self.formula(r"\frac{dA}{dt}=\frac{dA}{dr}\cdot\frac{dr}{dt}=2\pi r\frac{dr}{dt}", 38, self.gold),
+            self.formula(r"r=10,\;\frac{dr}{dt}=4\Rightarrow \frac{dA}{dt}=80\pi", 34),
+            Text("Area increases at 80π cm²/s", font=self.font, font_size=24, color=self.green),
+        ).arrange(DOWN, buff=0.25)
+        content = self.two_col(self.card(diag, width=5.8, height=5.0), self.card(eqs, width=7.8, height=5.0), widths=(5.4, 7.7))
+        self.play_slide("Model Example 2: related rate of a circular wave", content, wait=24)
+
+        # Cube example
+        cube = Cube(side_length=2.0, fill_opacity=0.10, fill_color=self.accent, stroke_color=self.accent)
+        cube.rotate(PI/9, axis=UP).rotate(PI/16, axis=RIGHT)
+        xlabel = MathTex("x", font_size=34, color=self.gold).next_to(cube, DOWN, buff=0.1)
+        diag = VGroup(cube, xlabel)
+        eqs = VGroup(
+            Text("Cube volume and surface area", font=self.font, weight=BOLD, font_size=26, color=self.white),
+            self.formula(r"V=x^3,\quad S=6x^2", 37),
+            self.formula(r"\frac{dV}{dt}=3x^2\frac{dx}{dt}=9", 36, self.gold),
+            self.formula(r"\frac{dx}{dt}=\frac{3}{x^2}", 36),
+            self.formula(r"\frac{dS}{dt}=12x\frac{dx}{dt}=\frac{36}{x}", 36),
+            self.formula(r"x=10\Rightarrow \frac{dS}{dt}=3.6\;\text{cm}^2/s", 33, self.green),
+        ).arrange(DOWN, buff=0.20)
+        content = self.two_col(self.card(diag, width=5.8, height=5.2), self.card(eqs, width=7.8, height=5.2), widths=(5.5, 7.6))
+        self.play_slide("Model Example 3: cube related rates", content, wait=26)
+
+        # Rectangle example
+        rect = Rectangle(width=3.6, height=2.1, color=self.accent, stroke_width=4).set_fill(self.accent, opacity=0.08)
+        lx = MathTex(r"x\downarrow", font_size=34, color=self.red).next_to(rect, DOWN)
+        ly = MathTex(r"y\uparrow", font_size=34, color=self.green).next_to(rect, RIGHT)
+        diag = VGroup(rect, lx, ly)
+        eqs = VGroup(
+            Text("Length decreases, width increases", font=self.font, weight=BOLD, font_size=25, color=self.white),
+            self.formula(r"\frac{dx}{dt}=-3,\quad \frac{dy}{dt}=2", 35),
+            self.formula(r"P=2(x+y)\Rightarrow \frac{dP}{dt}=2\left(\frac{dx}{dt}+\frac{dy}{dt}\right)=-2", 30, self.gold),
+            self.formula(r"A=xy\Rightarrow \frac{dA}{dt}=y\frac{dx}{dt}+x\frac{dy}{dt}", 32),
+            self.formula(r"x=10,y=6\Rightarrow \frac{dA}{dt}=2\;\text{cm}^2/\text{min}", 31, self.green),
+        ).arrange(DOWN, buff=0.22)
+        content = self.two_col(self.card(diag, width=5.8, height=5.0), self.card(eqs, width=8.0, height=5.0), widths=(5.3, 8.0))
+        self.play_slide("Model Example 4: perimeter and area of a rectangle", content, wait=24)
+
+        # Economics
+        eqs = VGroup(
+            Text("Marginal cost and marginal revenue", font=self.font, weight=BOLD, font_size=31, color=self.white),
+            self.paragraph("In economics, marginal means instantaneous rate of change with respect to output x.", font_size=23, color=self.muted, width=62),
+            self.formula(r"MC=C'(x),\qquad MR=R'(x)", 44, self.gold),
+            self.formula(r"C(x)=0.005x^3-0.02x^2+30x+5000", 31),
+            self.formula(r"C'(3)=30.015\approx 30.02", 35, self.green),
+            self.formula(r"R(x)=3x^2+36x+5\Rightarrow R'(5)=66", 35, self.green),
+        ).arrange(DOWN, buff=0.25)
+        self.play_slide("Model Example 5: marginal cost and revenue", self.card(eqs, width=14.2, pad=0.35), wait=24)
+
+        # Related rates recipe
+        recipe = self.bullet_list([
+            "Draw a diagram and name all changing quantities.",
+            "Write the equation that connects them: area, volume, distance, similar triangles, etc.",
+            "Differentiate with respect to time t using Chain Rule.",
+            "Substitute the known values only after differentiating.",
+            "Keep signs meaningful: increasing is positive, decreasing is negative.",
+        ], font_size=25, width=68)
+        self.play_slide("Universal recipe for related-rates problems", self.card(recipe, width=14.2, pad=0.42), wait=25)
+
+    # ----------------------------
+    # Section 6.3 Increasing / Decreasing
+    # ----------------------------
+    def monotonicity_section(self):
+        self.section_break("6.3", "Increasing and Decreasing Functions", "The derivative sign tells whether the graph is climbing, falling, or flat.", wait=9)
+
+        axes = self.make_axes(x_range=(-3, 3, 1), y_range=(-1, 9, 2), width=6.6, height=4.2)
+        graph = axes.plot(lambda x: x**2, x_range=(-3, 3), color=self.accent, stroke_width=4)
+        left_arrow = Arrow(axes.c2p(-2.5, 6.25), axes.c2p(-0.9, 0.81), color=self.red, buff=0)
+        right_arrow = Arrow(axes.c2p(0.9, 0.81), axes.c2p(2.5, 6.25), color=self.green, buff=0)
+        labels = VGroup(
+            Text("decreasing", font=self.font, font_size=20, color=self.red).next_to(left_arrow, LEFT, buff=0.1),
+            Text("increasing", font=self.font, font_size=20, color=self.green).next_to(right_arrow, RIGHT, buff=0.1),
+        )
+        diag = VGroup(axes, graph, left_arrow, right_arrow, labels)
+        text = self.bullet_list([
+            "For f(x)=x², moving left to right: the graph falls until x=0, then rises.",
+            "The derivative f'(x)=2x is negative for x<0 and positive for x>0.",
+            "So derivative sign matches the visual behavior of the graph.",
+        ], font_size=23, width=47)
+        content = self.two_col(self.card(diag, width=7.0, height=5.2), self.card(text, width=6.6, height=5.2), widths=(6.8, 6.4))
+        self.play_slide("Visual idea: f(x)=x²", content, wait=24)
+
+        defs = VGroup(
+            self.formula(r"x_1<x_2\Rightarrow f(x_1)<f(x_2)", 40, self.green),
+            Text("Increasing on an interval", font=self.font, font_size=24, color=self.green),
+            self.formula(r"x_1<x_2\Rightarrow f(x_1)>f(x_2)", 40, self.red),
+            Text("Decreasing on an interval", font=self.font, font_size=24, color=self.red),
+            self.formula(r"f(x)=c", 40, self.gold),
+            Text("Constant on an interval", font=self.font, font_size=24, color=self.gold),
+        ).arrange(DOWN, buff=0.22)
+        self.play_slide("Formal definitions", self.card(defs, width=13.6, pad=0.35), wait=22)
+
+        theorem = VGroup(
+            Text("First derivative test for monotonicity", font=self.font, weight=BOLD, font_size=30, color=self.white),
+            self.formula(r"f'(x)>0\Rightarrow f\text{ is increasing}", 38, self.green),
+            self.formula(r"f'(x)<0\Rightarrow f\text{ is decreasing}", 38, self.red),
+            self.formula(r"f'(x)=0\Rightarrow f\text{ is constant}\quad\text{(on that interval)}", 34, self.gold),
+            self.paragraph("This result is grounded in the Mean Value Theorem: slope controls net change.", font_size=23, color=self.muted, width=68),
+        ).arrange(DOWN, buff=0.32)
+        self.play_slide("Derivative sign controls monotonicity", self.card(theorem, width=14.2, pad=0.38), wait=22)
+
+        # Example x^3 - 3x^2 + 4x increasing
+        axes = self.make_axes(x_range=(-1, 3, 1), y_range=(-2, 12, 2), width=6.2, height=4.4)
+        graph = axes.plot(lambda x: x**3 - 3*x**2 + 4*x, x_range=(-0.5, 2.8), color=self.accent, stroke_width=4)
+        diag = VGroup(axes, graph)
+        eqs = VGroup(
+            Text("Example: prove increasing on R", font=self.font, weight=BOLD, font_size=25, color=self.white),
+            self.formula(r"f(x)=x^3-3x^2+4x", 35),
+            self.formula(r"f'(x)=3x^2-6x+4", 35),
+            self.formula(r"=3(x-1)^2+1>0", 38, self.gold),
+            Text("Therefore f is increasing on R.", font=self.font, font_size=24, color=self.green),
+        ).arrange(DOWN, buff=0.20)
+        content = self.two_col(self.card(diag, width=6.6, height=5.1), self.card(eqs, width=7.3, height=5.1), widths=(6.4, 7.1))
+        self.play_slide("Model Example 6: derivative always positive", content, wait=22)
+
+        # Cos x example
+        axes = self.make_axes(x_range=(0, TAU, PI/2), y_range=(-1.5, 1.5, 0.5), width=7.0, height=4.2)
+        graph = axes.plot(lambda x: np.cos(x), x_range=(0, TAU), color=self.accent, stroke_width=4)
+        pi_label = MathTex(r"\pi", font_size=26).next_to(axes.c2p(PI, 0), DOWN)
+        diag = VGroup(axes, graph, pi_label)
+        eqs = VGroup(
+            Text("Example: f(x)=cos x", font=self.font, weight=BOLD, font_size=26, color=self.white),
+            self.formula(r"f'(x)=-\sin x", 38),
+            self.formula(r"0<x<\pi:\;\sin x>0\Rightarrow f'(x)<0", 31, self.red),
+            self.formula(r"\pi<x<2\pi:\;\sin x<0\Rightarrow f'(x)>0", 31, self.green),
+            Text("So cos x decreases, then increases.", font=self.font, font_size=23, color=self.muted),
+        ).arrange(DOWN, buff=0.22)
+        content = self.two_col(self.card(diag, width=7.2, height=5.0), self.card(eqs, width=7.0, height=5.0), widths=(6.9, 6.7))
+        self.play_slide("Model Example 7: trigonometric monotonicity", content, wait=24)
+
+        # Quadratic intervals
+        axes = self.make_axes(x_range=(-2, 6, 1), y_range=(-1, 12, 2), width=6.4, height=4.3)
+        graph = axes.plot(lambda x: x**2 - 4*x + 6, x_range=(-1.2, 5.2), color=self.accent, stroke_width=4)
+        vline = DashedLine(axes.c2p(2, -1), axes.c2p(2, 10), color=self.gold)
+        dot = Dot(axes.c2p(2, 2), color=self.gold)
+        diag = VGroup(axes, graph, vline, dot)
+        eqs = VGroup(
+            Text("Find intervals", font=self.font, weight=BOLD, font_size=26, color=self.white),
+            self.formula(r"f(x)=x^2-4x+6", 35),
+            self.formula(r"f'(x)=2x-4", 36),
+            self.formula(r"f'(x)=0\Rightarrow x=2", 35, self.gold),
+            self.formula(r"(-\infty,2): f'<0\quad\Rightarrow\quad decreasing", 29, self.red),
+            self.formula(r"(2,\infty): f'>0\quad\Rightarrow\quad increasing", 29, self.green),
+        ).arrange(DOWN, buff=0.17)
+        content = self.two_col(self.card(diag, width=6.8, height=5.2), self.card(eqs, width=7.3, height=5.2), widths=(6.6, 7.1))
+        self.play_slide("Model Example 8: split the number line", content, wait=24)
+
+        # Cubic sign table
+        eqs = VGroup(
+            Text("Sign chart method", font=self.font, weight=BOLD, font_size=27, color=self.white),
+            self.formula(r"f(x)=4x^3-6x^2-72x+30", 32),
+            self.formula(r"f'(x)=12(x-3)(x+2)", 36, self.gold),
+        ).arrange(DOWN, buff=0.20)
+        table = self.mini_sign_table([
+            ("(-∞, -2)", "+", "increasing"),
+            ("(-2, 3)", "-", "decreasing"),
+            ("(3, ∞)", "+", "increasing"),
+        ], font_size=21)
+        body = VGroup(eqs, table).arrange(DOWN, buff=0.35)
+        self.play_slide("Model Example 9: cubic sign chart", self.card(body, width=13.7, pad=0.35), wait=25)
+
+        # sin3x and sin+cos compact
+        comp = VGroup(
+            Text("Two standard trigonometric interval examples", font=self.font, weight=BOLD, font_size=28, color=self.white),
+            self.formula(r"f(x)=\sin 3x,\quad 0\le x\le \frac{\pi}{2}", 34),
+            self.formula(r"f'(x)=3\cos 3x=0\Rightarrow x=\frac{\pi}{6},\frac{\pi}{2}", 32, self.gold),
+            self.formula(r"Increasing:\left[0,\frac{\pi}{6}\right],\quad Decreasing:\left[\frac{\pi}{6},\frac{\pi}{2}\right]", 31),
+            Line(LEFT*5.8, RIGHT*5.8, color=GREY_B, stroke_width=1),
+            self.formula(r"f(x)=\sin x+\cos x,\quad 0\le x\le 2\pi", 34),
+            self.formula(r"f'(x)=\cos x-\sin x=0\Rightarrow x=\frac{\pi}{4},\frac{5\pi}{4}", 30, self.gold),
+            self.formula(r"Increasing:\left[0,\frac{\pi}{4}\right]\cup\left[\frac{5\pi}{4},2\pi\right],\quad Decreasing:\left[\frac{\pi}{4},\frac{5\pi}{4}\right]", 27),
+        ).arrange(DOWN, buff=0.16)
+        self.play_slide("Model Example 10: periodic sign analysis", self.card(comp, width=14.3, pad=0.30), wait=28)
+
+        algorithm = self.bullet_list([
+            "Differentiate f(x).",
+            "Find the points where f'(x)=0 or f'(x) is undefined inside the domain.",
+            "Place those points on the number line to form intervals.",
+            "Test the sign of f'(x) on each interval.",
+            "Positive sign means increasing; negative sign means decreasing.",
+        ], font_size=25, width=66)
+        self.play_slide("Algorithm: increasing/decreasing intervals", self.card(algorithm, width=14.2, pad=0.42), wait=24)
+
+    # ----------------------------
+    # Section 6.4 Maxima / Minima
+    # ----------------------------
+    def maxima_minima_section(self):
+        self.section_break("6.4", "Maxima and Minima", "Optimization begins when we ask: where is a function largest or smallest?", wait=9)
+
+        axes = self.make_axes(x_range=(-4, 4, 1), y_range=(-3, 5, 1), width=7.2, height=4.8)
+        graph = axes.plot(lambda x: 0.09*(x+3)*(x+1)*(x-1)*(x-3)+1, x_range=(-3.6, 3.6), color=self.accent, stroke_width=4)
+        dots = VGroup(
+            Dot(axes.c2p(-2.2, 0.25), color=self.green),
+            Dot(axes.c2p(-0.2, 1.05), color=self.red),
+            Dot(axes.c2p(1.7, -0.1), color=self.green),
+            Dot(axes.c2p(3.0, 1.0), color=self.red),
+        )
+        labels = VGroup(
+            Text("valley", font=self.font, font_size=18, color=self.green).next_to(dots[0], DOWN),
+            Text("hill", font=self.font, font_size=18, color=self.red).next_to(dots[1], UP),
+            Text("valley", font=self.font, font_size=18, color=self.green).next_to(dots[2], DOWN),
+            Text("hill", font=self.font, font_size=18, color=self.red).next_to(dots[3], UP),
+        )
+        diag = VGroup(axes, graph, dots, labels)
+        text = self.bullet_list([
+            "A local maximum is a small hill compared to nearby points.",
+            "A local minimum is a small valley compared to nearby points.",
+            "These are turning points: the graph changes its direction.",
+            "A global maximum/minimum is largest/smallest over the whole interval.",
+        ], font_size=23, width=46)
+        content = self.two_col(self.card(diag, width=7.5, height=5.4), self.card(text, width=6.6, height=5.4), widths=(7.2, 6.3))
+        self.play_slide("Local vs absolute extremes", content, wait=25)
+
+        defs = VGroup(
+            Text("Local maximum and local minimum", font=self.font, weight=BOLD, font_size=30, color=self.white),
+            self.formula(r"c\text{ is local max if } f(c)\ge f(x)\text{ near }c", 34, self.red),
+            self.formula(r"c\text{ is local min if } f(c)\le f(x)\text{ near }c", 34, self.green),
+            self.paragraph("The word local means: compare only inside a small neighbourhood of c, not necessarily the whole domain.", font_size=23, color=self.muted, width=70),
+        ).arrange(DOWN, buff=0.28)
+        self.play_slide("The local idea", self.card(defs, width=14.2, pad=0.40), wait=20)
+
+        # x^2 and |x|
+        axes1 = self.make_axes(x_range=(-3, 3, 1), y_range=(-1, 7, 1), width=5.7, height=3.8)
+        g1 = axes1.plot(lambda x: x**2, x_range=(-2.4, 2.4), color=self.accent, stroke_width=4)
+        dot1 = Dot(axes1.c2p(0, 0), color=self.green)
+        cap1 = Text("f(x)=x²: minimum at x=0; no maximum on R", font=self.font, font_size=20, color=self.white)
+        col1 = VGroup(axes1, g1, dot1, cap1.next_to(axes1, DOWN, buff=0.15))
+        axes2 = self.make_axes(x_range=(-3, 3, 1), y_range=(-1, 4, 1), width=5.7, height=3.8)
+        g2a = axes2.plot(lambda x: abs(x), x_range=(-2.5, 2.5), color=self.accent, stroke_width=4)
+        dot2 = Dot(axes2.c2p(0, 0), color=self.green)
+        cap2 = Text("f(x)=|x|: minimum at x=0, not differentiable there", font=self.font, font_size=20, color=self.white)
+        col2 = VGroup(axes2, g2a, dot2, cap2.next_to(axes2, DOWN, buff=0.15))
+        content = VGroup(self.card(col1, width=6.8, height=5.3), self.card(col2, width=6.8, height=5.3)).arrange(RIGHT, buff=0.5)
+        self.play_slide("Basic examples: minimum without maximum", content, wait=24)
+
+        critical = VGroup(
+            Text("Critical point", font=self.font, weight=BOLD, font_size=36, color=self.white),
+            self.paragraph("A point c in the domain is critical if the derivative is zero or the function is not differentiable at c.", font_size=25, width=70),
+            self.formula(r"f'(c)=0\quad\text{or}\quad f'\text{ does not exist at }c", 42, self.gold),
+            self.paragraph("Every differentiable local max/min has f'(c)=0. But f'(c)=0 alone is not enough.", font_size=24, color=self.muted, width=70),
+        ).arrange(DOWN, buff=0.32)
+        self.play_slide("The gatekeeper: critical points", self.card(critical, width=14.2, pad=0.38), wait=24)
+
+        # x^3 inflection
+        axes = self.make_axes(x_range=(-2.2, 2.2, 1), y_range=(-6, 6, 2), width=6.2, height=4.6)
+        graph = axes.plot(lambda x: x**3, x_range=(-1.75, 1.75), color=self.accent, stroke_width=4)
+        dot = Dot(axes.c2p(0, 0), color=self.gold)
+        flat = Line(axes.c2p(-0.75, 0), axes.c2p(0.75, 0), color=self.gold, stroke_width=3)
+        diag = VGroup(axes, graph, dot, flat)
+        text = VGroup(
+            Text("Warning example", font=self.font, weight=BOLD, font_size=28, color=self.white),
+            self.formula(r"f(x)=x^3", 38),
+            self.formula(r"f'(x)=3x^2,\quad f'(0)=0", 36, self.gold),
+            self.paragraph("But x=0 is neither local maximum nor local minimum. It is a point of inflection.", font_size=23, color=self.muted, width=48),
+        ).arrange(DOWN, buff=0.24)
+        content = self.two_col(self.card(diag, width=6.6, height=5.1), self.card(text, width=7.0, height=5.1), widths=(6.4, 6.8))
+        self.play_slide("Derivative zero does not always mean maximum/minimum", content, wait=23)
+
+        # First derivative test
+        fdt = VGroup(
+            Text("First Derivative Test", font=self.font, weight=BOLD, font_size=34, color=self.white),
+            self.formula(r"+\;\to\;-\quad\Rightarrow\quad local\ maximum", 42, self.red),
+            self.formula(r"-\;\to\;+\quad\Rightarrow\quad local\ minimum", 42, self.green),
+            self.formula(r"+\;\to\;+\;\text{ or }\;-\;\to\;-\quad\Rightarrow\quad no\ extremum", 34, self.gold),
+            self.paragraph("Read the sign of f'(x) as x moves from left to right through the critical point.", font_size=23, color=self.muted, width=70),
+        ).arrange(DOWN, buff=0.28)
+        self.play_slide("First Derivative Test", self.card(fdt, width=14.2, pad=0.38), wait=24)
+
+        # Example x^3 - 3x +3
+        axes = self.make_axes(x_range=(-2.6, 2.6, 1), y_range=(-1, 7, 1), width=6.5, height=4.7)
+        graph = axes.plot(lambda x: x**3 - 3*x + 3, x_range=(-2.2, 2.2), color=self.accent, stroke_width=4)
+        dmax = Dot(axes.c2p(-1, 5), color=self.red)
+        dmin = Dot(axes.c2p(1, 1), color=self.green)
+        diag = VGroup(axes, graph, dmax, dmin)
+        eqs = VGroup(
+            Text("Example: local extrema", font=self.font, weight=BOLD, font_size=27, color=self.white),
+            self.formula(r"f(x)=x^3-3x+3", 35),
+            self.formula(r"f'(x)=3(x-1)(x+1)", 35, self.gold),
+            self.formula(r"x=-1:\;+\to -\Rightarrow local\ max,\; f(-1)=5", 28, self.red),
+            self.formula(r"x=1:\;-\to +\Rightarrow local\ min,\; f(1)=1", 28, self.green),
+        ).arrange(DOWN, buff=0.18)
+        content = self.two_col(self.card(diag, width=6.9, height=5.3), self.card(eqs, width=7.3, height=5.3), widths=(6.7, 7.1))
+        self.play_slide("Model Example 11: first derivative test", content, wait=26)
+
+        # Example no extremum due no sign change
+        comp = VGroup(
+            Text("Example: critical point but no local extremum", font=self.font, weight=BOLD, font_size=29, color=self.white),
+            self.formula(r"f(x)=2x^3-6x^2+6x+5", 34),
+            self.formula(r"f'(x)=6(x-1)^2", 38, self.gold),
+            self.paragraph("The derivative is positive on both sides of x=1. The sign does not change.", font_size=24, color=self.muted, width=67),
+            self.formula(r"+\to+\quad\Rightarrow\quad x=1\text{ is not max or min}", 38),
+        ).arrange(DOWN, buff=0.27)
+        self.play_slide("Model Example 12: no sign change", self.card(comp, width=14.2, pad=0.40), wait=22)
+
+        # Second derivative test
+        sdt = VGroup(
+            Text("Second Derivative Test", font=self.font, weight=BOLD, font_size=34, color=self.white),
+            self.formula(r"f'(c)=0,\; f''(c)<0\Rightarrow local\ maximum", 37, self.red),
+            self.formula(r"f'(c)=0,\; f''(c)>0\Rightarrow local\ minimum", 37, self.green),
+            self.formula(r"f'(c)=0,\; f''(c)=0\Rightarrow test\ fails", 37, self.gold),
+            self.paragraph("Second derivative measures concavity: a hill bends downward; a valley bends upward.", font_size=23, color=self.muted, width=70),
+        ).arrange(DOWN, buff=0.30)
+        self.play_slide("A faster test: second derivative", self.card(sdt, width=14.2, pad=0.38), wait=23)
+
+        # Example quartic
+        eqs = VGroup(
+            Text("Example: use second derivative test", font=self.font, weight=BOLD, font_size=28, color=self.white),
+            self.formula(r"f(x)=3x^4+4x^3-12x^2+12", 32),
+            self.formula(r"f'(x)=12x(x-1)(x+2)", 34, self.gold),
+            self.formula(r"critical\ points:\; x=-2,0,1", 34),
+            self.formula(r"f''(x)=36x^2+24x-24", 32),
+            self.formula(r"f''(0)<0\Rightarrow local\ max;\quad f''(-2)>0, f''(1)>0\Rightarrow local\ mins", 26),
+        ).arrange(DOWN, buff=0.19)
+        self.play_slide("Model Example 13: quartic extrema", self.card(eqs, width=14.2, pad=0.34), wait=25)
+
+        checklist = self.bullet_list([
+            "For local extrema, first find critical points inside the domain.",
+            "Use First Derivative Test when signs are easy to read or the function is not differentiable.",
+            "Use Second Derivative Test when f''(c) is easy and non-zero.",
+            "When f''(c)=0, do not guess: return to First Derivative Test.",
+            "Always distinguish the point x=c from the value f(c).",
+        ], font_size=25, width=66)
+        self.play_slide("Local extrema checklist", self.card(checklist, width=14.2, pad=0.42), wait=24)
+
+    # ----------------------------
+    # Closed interval absolute max/min
+    # ----------------------------
+    def closed_interval_section(self):
+        self.section_break("6.4.1", "Absolute Max/Min on a Closed Interval", "A continuous function on [a,b] is guaranteed to attain both a greatest and least value.", wait=9)
+
+        axes = self.make_axes(x_range=(0, 5, 1), y_range=(0, 6, 1), width=7.2, height=4.7)
+        curve = axes.plot(lambda x: 0.2*(x-1)*(x-3.2)*(x-4.6)+3.0, x_range=(0.35, 4.7), color=self.accent, stroke_width=4)
+        a = Dot(axes.c2p(0.35, 0.2*(0.35-1)*(0.35-3.2)*(0.35-4.6)+3.0), color=self.red)
+        d = Dot(axes.c2p(4.7, 0.2*(4.7-1)*(4.7-3.2)*(4.7-4.6)+3.0), color=self.green)
+        labels = VGroup(
+            Text("endpoint can win", font=self.font, font_size=20, color=self.red).next_to(a, UP),
+            Text("endpoint can win", font=self.font, font_size=20, color=self.green).next_to(d, DOWN),
+        )
+        diag = VGroup(axes, curve, a, d, labels)
+        text = self.bullet_list([
+            "On an open interval, a function may fail to have max/min.",
+            "On a closed interval [a,b], a continuous function has both absolute max and absolute min.",
+            "Absolute values can occur at critical points or at endpoints.",
+        ], font_size=23, width=47)
+        content = self.two_col(self.card(diag, width=7.6, height=5.4), self.card(text, width=6.4, height=5.4), widths=(7.3, 6.2))
+        self.play_slide("Why endpoints matter", content, wait=24)
+
+        rule = self.bullet_list([
+            "Step 1: Find all critical points in (a,b): f'(x)=0 or f' does not exist.",
+            "Step 2: Add the endpoints a and b.",
+            "Step 3: Compute f(x) at every candidate point.",
+            "Step 4: Largest value is the absolute maximum; smallest value is the absolute minimum.",
+        ], font_size=25, width=68)
+        self.play_slide("Working rule for [a,b]", self.card(rule, width=14.2, pad=0.42), wait=24)
+
+        # Example f=2x3...
+        eqs = VGroup(
+            Text("Example: absolute extrema on [1,5]", font=self.font, weight=BOLD, font_size=30, color=self.white),
+            self.formula(r"f(x)=2x^3-15x^2+36x+1", 34),
+            self.formula(r"f'(x)=6(x-3)(x-2)", 36, self.gold),
+            self.formula(r"candidates:\; x=1,2,3,5", 34),
+        ).arrange(DOWN, buff=0.24)
+        table = self.mini_sign_table([
+            ("x=1", "f(x)=24", "candidate"),
+            ("x=2", "f(x)=29", "candidate"),
+            ("x=3", "f(x)=28", "candidate"),
+            ("x=5", "f(x)=56", "absolute max"),
+        ], headers=("point", "value", "decision"), font_size=20)
+        body = VGroup(eqs, table, Text("Absolute minimum is 24 at x=1.", font=self.font, font_size=25, color=self.green)).arrange(DOWN, buff=0.25)
+        self.play_slide("Model Example 14: closed interval evaluation", self.card(body, width=14.0, pad=0.30), wait=28)
+
+        # Nondifferentiable critical point example
+        eqs = VGroup(
+            Text("Example: derivative undefined can be critical", font=self.font, weight=BOLD, font_size=28, color=self.white),
+            self.formula(r"f(x)=12x^{4/3}-6x^{1/3},\quad x\in[-1,1]", 32),
+            self.formula(r"f'(x)=16x^{1/3}-2x^{-2/3}=\frac{2(8x-1)}{x^{2/3}}", 28, self.gold),
+            self.formula(r"critical:\; x=0\;\text{(undefined)},\quad x=\frac18\;\text{(zero)}", 31),
+            self.formula(r"evaluate\ at:\; -1,0,\frac18,1", 32),
+            self.formula(r"absolute\ max=18\ at\ x=-1,\quad absolute\ min=-\frac94\ at\ x=\frac18", 29, self.green),
+        ).arrange(DOWN, buff=0.19)
+        self.play_slide("Model Example 15: include non-differentiable points", self.card(eqs, width=14.3, pad=0.34), wait=28)
+
+    # ----------------------------
+    # Applied and miscellaneous examples
+    # ----------------------------
+    def applied_examples_section(self):
+        self.section_break("Applications", "Selected Real-World Model Problems", "We now solve representative problems instead of every exercise.", wait=8)
+
+        # Nearest distance helicopter
+        axes = self.make_axes(x_range=(-1, 4, 1), y_range=(0, 14, 2), width=6.4, height=4.7)
+        parab = axes.plot(lambda x: x**2 + 7, x_range=(-0.5, 3.2), color=self.accent, stroke_width=4)
+        sol = Dot(axes.c2p(3, 7), color=self.gold)
+        near = Dot(axes.c2p(1, 8), color=self.green)
+        line = Line(sol.get_center(), near.get_center(), color=self.green, stroke_width=3)
+        diag = VGroup(axes, parab, sol, near, line)
+        eqs = VGroup(
+            Text("Nearest point on y=x²+7 to (3,7)", font=self.font, weight=BOLD, font_size=25, color=self.white),
+            self.formula(r"D^2=(x-3)^2+(x^2+7-7)^2", 31),
+            self.formula(r"f(x)=(x-3)^2+x^4", 34, self.gold),
+            self.formula(r"f'(x)=2(x-3)+4x^3=2(x-1)(2x^2+2x+3)", 25),
+            self.formula(r"x=1\Rightarrow D=\sqrt5", 34, self.green),
+        ).arrange(DOWN, buff=0.19)
+        content = self.two_col(self.card(diag, width=6.8, height=5.4), self.card(eqs, width=7.4, height=5.4), widths=(6.5, 7.2))
+        self.play_slide("Model Example 16: nearest distance", content, wait=28)
+
+        # Motion car
+        eqs = VGroup(
+            Text("Motion example: car from P to Q", font=self.font, weight=BOLD, font_size=30, color=self.white),
+            self.formula(r"x=t^2\left(2-\frac{t}{3}\right)", 38),
+            self.formula(r"v=\frac{dx}{dt}=4t-t^2=t(4-t)", 38, self.gold),
+            self.paragraph("The car is stopped when v=0. At P, t=0; at Q, t=4.", font_size=24, color=self.muted, width=68),
+            self.formula(r"x(4)=4^2\left(2-\frac43\right)=\frac{32}{3}\;m", 38, self.green),
+        ).arrange(DOWN, buff=0.27)
+        self.play_slide("Model Example 17: velocity as derivative of distance", self.card(eqs, width=14.2, pad=0.40), wait=24)
+
+        # Cone tank related rates
+        cone = VGroup(
+            Polygon(LEFT*1.6+UP*1.4, RIGHT*1.6+UP*1.4, DOWN*1.7, color=self.accent, stroke_width=4).set_fill(self.accent, opacity=0.08),
+            Line(DOWN*1.7, UP*1.4, color=GREY_B, stroke_width=2),
+            Line(ORIGIN+UP*1.4, RIGHT*1.6+UP*1.4, color=self.gold, stroke_width=4),
+            MathTex("h", font_size=32, color=self.white).next_to(Line(DOWN*1.7, UP*1.4), LEFT),
+            MathTex("r", font_size=32, color=self.gold).shift(RIGHT*0.8+UP*1.65),
+        )
+        eqs = VGroup(
+            Text("Inverted cone tank", font=self.font, weight=BOLD, font_size=26, color=self.white),
+            self.formula(r"\tan\alpha=0.5\Rightarrow r=\frac{h}{2}", 34, self.gold),
+            self.formula(r"V=\frac13\pi r^2h=\frac{\pi h^3}{12}", 34),
+            self.formula(r"\frac{dV}{dt}=\frac{\pi h^2}{4}\frac{dh}{dt}", 34),
+            self.formula(r"5=\frac{\pi(4)^2}{4}\frac{dh}{dt}\Rightarrow \frac{dh}{dt}=\frac{5}{4\pi}", 31, self.green),
+        ).arrange(DOWN, buff=0.20)
+        content = self.two_col(self.card(cone, width=5.8, height=5.3), self.card(eqs, width=8.0, height=5.3), widths=(5.4, 7.8))
+        self.play_slide("Model Example 18: cone tank related rate", content, wait=28)
+
+        # Shadow similar triangles
+        diag = VGroup()
+        ground = Line(LEFT*2.8, RIGHT*3.0, color=GREY_B)
+        lamp = Line(LEFT*2.2, LEFT*2.2+UP*3.2, color=self.gold, stroke_width=6)
+        man = Line(RIGHT*0.5, RIGHT*0.5+UP*1.1, color=self.accent, stroke_width=6)
+        shadow = Line(RIGHT*0.5, RIGHT*2.5, color=self.red, stroke_width=4)
+        ray = Line(LEFT*2.2+UP*3.2, RIGHT*2.5, color=self.gold, stroke_width=2)
+        diag.add(ground, lamp, man, shadow, ray)
+        eqs = VGroup(
+            Text("Shadow problem", font=self.font, weight=BOLD, font_size=27, color=self.white),
+            self.formula(r"AB=6,\quad MN=2", 34),
+            self.formula(r"\triangle MSN\sim\triangle ASB", 34, self.gold),
+            self.formula(r"AS=3s\Rightarrow AM=2s", 34),
+            self.formula(r"l=2s\Rightarrow \frac{dl}{dt}=2\frac{ds}{dt}", 34),
+            self.formula(r"\frac{dl}{dt}=5\Rightarrow \frac{ds}{dt}=\frac52\;km/h", 31, self.green),
+        ).arrange(DOWN, buff=0.19)
+        content = self.two_col(self.card(diag, width=6.5, height=5.3), self.card(eqs, width=7.6, height=5.3), widths=(6.2, 7.4))
+        self.play_slide("Model Example 19: similar triangles in related rates", content, wait=28)
+
+        # Open box optimization
+        sheet = Rectangle(width=5.3, height=2.2, color=self.accent, stroke_width=4).set_fill(self.accent, opacity=0.07)
+        corners = VGroup(*[
+            Square(side_length=0.45, color=self.gold, stroke_width=3).move_to(pos)
+            for pos in [sheet.get_corner(UL)+DR*0.225, sheet.get_corner(UR)+DL*0.225, sheet.get_corner(DL)+UR*0.225, sheet.get_corner(DR)+UL*0.225]
+        ])
+        diag = VGroup(sheet, corners, MathTex("x", font_size=28, color=self.gold).next_to(corners[0], DOWN, buff=0.05))
+        eqs = VGroup(
+            Text("Open box from 3m by 8m sheet", font=self.font, weight=BOLD, font_size=25, color=self.white),
+            self.formula(r"V=x(3-2x)(8-2x)", 34),
+            self.formula(r"V=4x^3-22x^2+24x", 34, self.gold),
+            self.formula(r"V'=4(x-3)(3x-2)", 34),
+            self.formula(r"x=\frac23\;m\quad\Rightarrow\quad V_{max}=\frac{200}{27}\;m^3", 32, self.green),
+        ).arrange(DOWN, buff=0.22)
+        content = self.two_col(self.card(diag, width=6.4, height=5.0), self.card(eqs, width=7.6, height=5.0), widths=(6.1, 7.4))
+        self.play_slide("Model Example 20: maximum volume box", content, wait=30)
+
+        # Profit optimization
+        eqs = VGroup(
+            Text("Profit optimization", font=self.font, weight=BOLD, font_size=30, color=self.white),
+            self.formula(r"price\ per\ item=5-\frac{x}{100}", 36),
+            self.formula(r"S(x)=x\left(5-\frac{x}{100}\right)=5x-\frac{x^2}{100}", 34),
+            self.formula(r"C(x)=\frac{x}{5}+500", 34),
+            self.formula(r"P(x)=S(x)-C(x)=\frac{24}{5}x-\frac{x^2}{100}-500", 31, self.gold),
+            self.formula(r"P'(x)=\frac{24}{5}-\frac{x}{50}=0\Rightarrow x=240", 32, self.green),
+            self.paragraph("Since P''(x)=-1/50<0, the profit is maximum at 240 items.", font_size=24, color=self.muted, width=70),
+        ).arrange(DOWN, buff=0.18)
+        self.play_slide("Model Example 21: maximum profit", self.card(eqs, width=14.2, pad=0.34), wait=30)
+
+        # Strategy slide for optimization
+        strategy = self.bullet_list([
+            "Read the question and identify what must be maximized or minimized.",
+            "Convert the situation into a one-variable function.",
+            "Decide the valid domain from physical restrictions.",
+            "Differentiate, find critical points, and test them.",
+            "Interpret the mathematical answer in the original units and context.",
+        ], font_size=25, width=68)
+        self.play_slide("Optimization problem-solving strategy", self.card(strategy, width=14.2, pad=0.42), wait=24)
+
+    # ----------------------------
+    # Final summary
+    # ----------------------------
+    def final_summary(self):
+        self.section_break("End", "Chapter 6 Master Summary", "A derivative is a local slope; this chapter turns that slope into decisions.", wait=7)
+
+        summary = self.bullet_list([
+            "Rate of change: dy/dx measures change of y with respect to x; related rates use dy/dx=(dy/dt)/(dx/dt).",
+            "Monotonicity: f'(x)>0 means increasing; f'(x)<0 means decreasing; sign charts organize intervals.",
+            "Critical points: solve f'(x)=0 and include places where f' does not exist.",
+            "Local extrema: + to - gives local maximum; - to + gives local minimum; no sign change gives no extremum.",
+            "Second derivative: f''(c)<0 hill, f''(c)>0 valley, f''(c)=0 inconclusive.",
+            "Closed intervals: evaluate f at every critical point and every endpoint; largest and smallest values are absolute extrema.",
+            "Applications: translate the real situation into a function, differentiate, test, and interpret.",
+        ], font_size=23, width=72, gap=0.18)
+        self.play_slide("Everything you must remember", self.card(summary, width=14.4, pad=0.34), wait=32)
+
+        final = VGroup(
+            Text("Practice path after watching", font=self.font, weight=BOLD, font_size=34, color=self.white),
+            self.bullet_list([
+                "First solve one problem from each model type: circle rate, cube rate, monotonicity, local extrema, closed interval, box optimization.",
+                "Then attempt the exercise questions grouped by topic, not by page order.",
+                "For every optimization problem, write the domain before differentiating.",
+                "For every extrema problem, state both the point and the value.",
+            ], font_size=24, width=70),
+            Text("End of full chapter explanation", font=self.font, font_size=28, color=self.accent),
+        ).arrange(DOWN, buff=0.34)
+        self.play_slide("Recommended student workflow", self.card(final, width=14.2, pad=0.40), wait=26)
+
+
+# Optional alias for people who run `manim file.py Main`
+class Main(Chapter6ApplicationsOfDerivatives):
+    pass
