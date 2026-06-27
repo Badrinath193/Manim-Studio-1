@@ -1,0 +1,221 @@
+Render Logs
+[2026-06-27T04:28:13.104Z] Starting render job 77cdfb00-ed6f-4e4a-afb2-a61d79150d77
+[2026-06-27T04:28:13.105Z] Rendering scene: Chapter6Full
+[2026-06-27T04:28:13.105Z] Command: python3 -m manim -qm --media_dir /home/runner/workspace/backend/outputs/77cdfb00-ed6f-4e4a-afb2-a61d79150d77 --output_file output --disable_caching /home/runner/workspace/backend/outputs/tmp_77cdfb00-ed6f-4e4a-afb2-a61d79150d77/scene.py Chapter6Full
+Manim Community v0.20.1
+
+[06/27/26 04:28:19] INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 0: Write(Text('Application of Derivatives')), etc.:   0%|          | 0/60 [00:00<?, ?it/s]
+Animation 0: Write(Text('Application of Derivatives')), etc.:   5%|▌         | 3/60 [00:00<00:02, 28.30it/s]
+Animation 0: Write(Text('Application of Derivatives')), etc.:  15%|█▌        | 9/60 [00:00<00:01, 35.44it/s]
+Animation 0: Write(Text('Application of Derivatives')), etc.:  25%|██▌       | 15/60 [00:00<00:01, 38.57it/s]
+Animation 0: Write(Text('Application of Derivatives')), etc.:  33%|███▎      | 20/60 [00:00<00:01, 37.79it/s]
+Animation 0: Write(Text('Application of Derivatives')), etc.:  42%|████▏     | 25/60 [00:00<00:00, 40.24it/s]
+Animation 0: Write(Text('Application of Derivatives')), etc.:  50%|█████     | 30/60 [00:00<00:00, 38.29it/s]
+Animation 0: Write(Text('Application of Derivatives')), etc.:  62%|██████▏   | 37/60 [00:00<00:00, 45.78it/s]
+Animation 0: Write(Text('Application of Derivatives')), etc.:  70%|███████   | 42/60 [00:01<00:00, 45.51it/s]
+Animation 0: Write(Text('Application of Derivatives')), etc.:  82%|████████▏ | 49/60 [00:01<00:00, 51.23it/s]
+Animation 0: Write(Text('Application of Derivatives')), etc.:  92%|█████████▏| 55/60 [00:01<00:00, 51.02it/s]
+                                                                                                             
+[06/27/26 04:28:21] INFO     Animation 0 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/77cdfb00-ed6                         
+                             f-4e4a-afb2-a61d79150d77/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Full                         
+                             /uncached_00000.mp4'                               
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:28:28] INFO     Animation 1 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/77cdfb00-ed6                         
+                             f-4e4a-afb2-a61d79150d77/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Full                         
+                             /uncached_00001.mp4'                               
+[06/27/26 04:28:29] INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 2: FadeOut(Text('Application of Derivatives')), etc.:   0%|          | 0/18 [00:00<?, ?it/s]
+Animation 2: FadeOut(Text('Application of Derivatives')), etc.:  39%|███▉      | 7/18 [00:00<00:00, 65.21it/s]
+Animation 2: FadeOut(Text('Application of Derivatives')), etc.:  83%|████████▎ | 15/18 [00:00<00:00, 68.03it/s]
+                                                                                                               
+                    INFO     Animation 2 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/77cdfb00-ed6                         
+                             f-4e4a-afb2-a61d79150d77/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Full                         
+                             /uncached_00002.mp4'                               
+                    INFO     Caching disabled.              cairo_renderer.py:83
+
+Animation 3: FadeIn(VGroup of 2 submobjects):   0%|          | 0/36 [00:00<?, ?it/s]
+Animation 3: FadeIn(VGroup of 2 submobjects):  25%|██▌       | 9/36 [00:00<00:00, 81.70it/s]
+Animation 3: FadeIn(VGroup of 2 submobjects):  50%|█████     | 18/36 [00:00<00:00, 79.92it/s]
+Animation 3: FadeIn(VGroup of 2 submobjects):  72%|███████▏  | 26/36 [00:00<00:00, 75.91it/s]
+Animation 3: FadeIn(VGroup of 2 submobjects):  94%|█████████▍| 34/36 [00:00<00:00, 77.02it/s]
+                                                                                             
+[06/27/26 04:28:30] INFO     Animation 3 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/77cdfb00-ed6                         
+                             f-4e4a-afb2-a61d79150d77/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Full                         
+                             /uncached_00003.mp4'                               
+                    INFO     Caching disabled.              cairo_renderer.py:83
+[06/27/26 04:28:49] INFO     Animation 4 : Partial      scene_file_writer.py:601
+                             movie file written in                              
+                             '/home/runner/workspace/ba                         
+                             ckend/outputs/77cdfb00-ed6                         
+                             f-4e4a-afb2-a61d79150d77/v                         
+                             ideos/scene/1080p30/partia                         
+                             l_movie_files/Chapter6Full                         
+                             /uncached_00004.mp4'                               
+                    INFO     Writing                     tex_file_writing.py:110
+                             \special{dvisvgm:raw <g                            
+                             id='unique000'>}A = \pi r^2                        
+                             \quad \frac{dA}{dr} = 2\pi                         
+                             r\special{dvisvgm:raw </g>}                        
+                             to                                                 
+                             /home/runner/workspace/back                        
+                             end/outputs/77cdfb00-ed6f-4                        
+                             e4a-afb2-a61d79150d77/Tex/b                        
+                             e19ce50e5271330.tex                                
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/manim/cli/re │
+│ nder/commands.py:125 in render                                               │
+│                                                                              │
+│   122 │   │   │   try:                                                       │
+│   123 │   │   │   │   with tempconfig({}):                                   │
+│   124 │   │   │   │   │   scene = SceneClass()                               │
+│ ❱ 125 │   │   │   │   │   scene.render()                                     │
+│   126 │   │   │   except Exception:                                          │
+│   127 │   │   │   │   error_console.print_exception()                        │
+│   128 │   │   │   │   sys.exit(1)                                            │
+│                                                                              │
+│ /home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/manim/scene/ │
+│ scene.py:259 in render                                                       │
+│                                                                              │
+│    256 │   │   """                                                           │
+│    257 │   │   self.setup()                                                  │
+│    258 │   │   try:                                                          │
+│ ❱  259 │   │   │   self.construct()                                          │
+│    260 │   │   except EndSceneEarlyException:                                │
+│    261 │   │   │   pass                                                      │
+│    262 │   │   except RerunSceneException:                                   │
+│                                                                              │
+│ /home/runner/workspace/backend/outputs/tmp_77cdfb00-ed6f-4e4a-afb2-a61d79150 │
+│ d77/scene.py:62 in construct                                                 │
+│                                                                              │
+│    59 │                                                                      │
+│    60 │   def construct(self):                                               │
+│    61 │   │   self.opening()                                                 │
+│ ❱  62 │   │   self.rate_change()                                             │
+│    63 │   │   self.monotonicity()                                            │
+│    64 │   │   self.maxima_minima()                                           │
+│    65 │   │   self.absolute_extrema()                                        │
+│                                                                              │
+│ /home/runner/workspace/backend/outputs/tmp_77cdfb00-ed6f-4e4a-afb2-a61d79150 │
+│ d77/scene.py:84 in rate_change                                               │
+│                                                                              │
+│    81 │   │   # Circle Example                                               │
+│    82 │   │   c = Circle(radius=2, color=self.accent).set_fill(opacity=0.1)  │
+│    83 │   │   r = Line(ORIGIN, c.point_at_angle(PI/3), color=self.gold)      │
+│ ❱  84 │   │   eq = self.formula(r"A = \pi r^2 \quad \frac{dA}{dr} = 2\pi r", │
+│    85 │   │   g = VGroup(c, r, eq).arrange(RIGHT, buff=1)                    │
+│    86 │   │   self.play_section("Example: Area of Circle", g, 18)            │
+│    87                                                                        │
+│                                                                              │
+│ /home/runner/workspace/backend/outputs/tmp_77cdfb00-ed6f-4e4a-afb2-a61d79150 │
+│ d77/scene.py:42 in formula                                                   │
+│                                                                              │
+│    39 │   │   return Text(textwrap.fill(text, w), font=self.font, font_size= │
+│    40 │                                                                      │
+│    41 │   def formula(self, tex, fs=38, c=None):                             │
+│ ❱  42 │   │   return MathTex(tex, font_size=fs, color=c or self.white)       │
+│    43 │                                                                      │
+│    44 │   def bullet(self, items, fs=25):                                    │
+│    45 │   │   b = VGroup(*[VGroup(Text("• ", color=self.accent, font_size=fs │
+│                                                                              │
+│ /home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/manim/mobjec │
+│ t/text/tex_mobject.py:306 in __init__                                        │
+│                                                                              │
+│   303 │   │   │   joined_string = self._join_tex_strings_with_unique_delimin │
+│   304 │   │   │   │   self.tex_strings, self.substrings_to_isolate           │
+│   305 │   │   │   )                                                          │
+│ ❱ 306 │   │   │   super().__init__(                                          │
+│   307 │   │   │   │   joined_string,                                         │
+│   308 │   │   │   │   tex_environment=self.tex_environment,                  │
+│   309 │   │   │   │   tex_template=self.tex_template,                        │
+│                                                                              │
+│ /home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/manim/mobjec │
+│ t/text/tex_mobject.py:81 in __init__                                         │
+│                                                                              │
+│    78 │   │   self.tex_template: TexTemplate = tex_template                  │
+│    79 │   │                                                                  │
+│    80 │   │   self.tex_string = tex_string                                   │
+│ ❱  81 │   │   file_name = tex_to_svg_file(                                   │
+│    82 │   │   │   self._get_modified_expression(tex_string),                 │
+│    83 │   │   │   environment=self.tex_environment,                          │
+│    84 │   │   │   tex_template=self.tex_template,                            │
+│                                                                              │
+│ /home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/manim/utils/ │
+│ tex_file_writing.py:65 in tex_to_svg_file                                    │
+│                                                                              │
+│    62 │   if svg_file.exists():                                              │
+│    63 │   │   return svg_file                                                │
+│    64 │                                                                      │
+│ ❱  65 │   dvi_file = compile_tex(                                            │
+│    66 │   │   tex_file,                                                      │
+│    67 │   │   tex_template.tex_compiler,                                     │
+│    68 │   │   tex_template.output_format,                                    │
+│                                                                              │
+│ /home/runner/workspace/.pythonlibs/lib/python3.12/site-packages/manim/utils/ │
+│ tex_file_writing.py:207 in compile_tex                                       │
+│                                                                              │
+│   204 │   │   │   tex_file,                                                  │
+│   205 │   │   │   tex_dir,                                                   │
+│   206 │   │   )                                                              │
+│ ❱ 207 │   │   cp = subprocess.run(command, stdout=subprocess.DEVNULL)        │
+│   208 │   │   if cp.returncode != 0:                                         │
+│   209 │   │   │   log_file = tex_file.with_suffix(".log")                    │
+│   210 │   │   │   print_all_tex_errors(log_file, tex_compiler, tex_file)     │
+│                                                                              │
+│ /nix/store/iizfzmqjdfvbyx82gqw92glb5zl6m4my-python3-3.12.12/lib/python3.12/s │
+│ ubprocess.py:548 in run                                                      │
+│                                                                              │
+│    545 │   │   kwargs['stdout'] = PIPE                                       │
+│    546 │   │   kwargs['stderr'] = PIPE                                       │
+│    547 │                                                                     │
+│ ❱  548 │   with Popen(*popenargs, **kwargs) as process:                      │
+│    549 │   │   try:                                                          │
+│    550 │   │   │   stdout, stderr = process.communicate(input, timeout=timeo │
+│    551 │   │   except TimeoutExpired as exc:                                 │
+│                                                                              │
+│ /nix/store/iizfzmqjdfvbyx82gqw92glb5zl6m4my-python3-3.12.12/lib/python3.12/s │
+│ ubprocess.py:1026 in __init__                                                │
+│                                                                              │
+│   1023 │   │   │   │   │   self.stderr = io.TextIOWrapper(self.stderr,       │
+│   1024 │   │   │   │   │   │   │   encoding=encoding, errors=errors)         │
+│   1025 │   │   │                                                             │
+│ ❱ 1026 │   │   │   self._execute_child(args, executable, preexec_fn, close_f │
+│   1027 │   │   │   │   │   │   │   │   pass_fds, cwd, env,                   │
+│   1028 │   │   │   │   │   │   │   │   startupinfo, creationflags, shell,    │
+│   1029 │   │   │   │   │   │   │   │   p2cread, p2cwrite,                    │
+│                                                                              │
+│ /nix/store/iizfzmqjdfvbyx82gqw92glb5zl6m4my-python3-3.12.12/lib/python3.12/s │
+│ ubprocess.py:1955 in _execute_child                                          │
+│                                                                              │
+│   1952 │   │   │   │   │   if errno_num != 0:                                │
+│   1953 │   │   │   │   │   │   err_msg = os.strerror(errno_num)              │
+│   1954 │   │   │   │   │   if err_filename is not None:                      │
+│ ❱ 1955 │   │   │   │   │   │   raise child_exception_type(errno_num, err_msg │
+│   1956 │   │   │   │   │   else:                                             │
+│   1957 │   │   │   │   │   │   raise child_exception_type(errno_num, err_msg │
+│   1958 │   │   │   │   raise child_exception_type(err_msg)                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+FileNotFoundError: [Errno 2] No such file or directory: 'latex'
+[2026-06-27T04:28:49.885Z] FAILED with exit code 1

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Wrapper: translates pdflatex args → tectonic
+OUTDIR="."
+TEXFILE=""
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -output-directory=*) OUTDIR="${1#*=}"; shift ;;
+        -output-directory) OUTDIR="$2"; shift 2 ;;
+        -interaction=*|-halt-on-error|-file-line-error|-synctex=*) shift ;;
+        -*)  shift ;;
+        *) TEXFILE="$1"; shift ;;
+    esac
+done
+exec tectonic --outdir "$OUTDIR" --keep-logs "$TEXFILE"

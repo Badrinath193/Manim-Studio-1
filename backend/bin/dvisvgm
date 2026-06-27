@@ -1,0 +1,25 @@
+#!/bin/bash
+# Manim Studio: dvisvgm wrapper — translates PDF→SVG calls to pdf2svg
+USE_PDF=false
+OUTPUT=""
+PAGE=1
+INPUT=""
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --pdf) USE_PDF=true; shift ;;
+        --page=*) PAGE="${1#*=}"; shift ;;
+        --output=*) OUTPUT="${1#*=}"; shift ;;
+        --no-fonts|--verbosity=*|--exact-bbox|--font-format=*) shift ;;
+        --*) shift ;;
+        *) INPUT="$1"; shift ;;
+    esac
+done
+
+if $USE_PDF; then
+    # Use pdf2svg: pdf2svg <in.pdf> <out.svg> <page>
+    exec /nix/store/cdcfn2gw6hn164qzq8cjskad98bs9wwp-pdf2svg-0.2.4/bin/pdf2svg "$INPUT" "$OUTPUT" "$PAGE"
+else
+    echo "dvisvgm wrapper: DVI/XDV mode not supported in this environment" >&2
+    exit 1
+fi

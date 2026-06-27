@@ -1,0 +1,1 @@
+- [MathTex LaTeX rendering](mathtex-latex.md) — Manim 0.20.1 + no system LaTeX: use pdflatex+dvisvgm wrapper scripts pointing to tectonic+pdf2svg

@@ -132,7 +132,18 @@ async function runRender(jobId: string, code: string, sceneName: string | null, 
   const tmpDir = path.join(OUTPUTS_DIR, `tmp_${jobId}`);
   fs.mkdirSync(tmpDir, { recursive: true });
   const sceneFile = path.join(tmpDir, "scene.py");
-  fs.writeFileSync(sceneFile, code);
+
+  // Prepend pdflatex/tectonic config so MathTex/Tex work without a full LaTeX install.
+  // We ship a pdflatex wrapper (backend/bin/pdflatex) that calls tectonic under the hood.
+  const texHeader = `\
+# --- Manim Studio: auto-configure LaTeX rendering via tectonic ---
+import manim as _ms
+_ms.config.tex_template = _ms.TexTemplate(tex_compiler="pdflatex", output_format=".pdf")
+del _ms
+# --- end auto-config ---
+
+`;
+  fs.writeFileSync(sceneFile, texHeader + code);
 
   if (!sceneName) {
     const scenes = discoverScenes(code);
@@ -161,7 +172,12 @@ async function runRender(jobId: string, code: string, sceneName: string | null, 
   appendLog(jobId, `[${new Date().toISOString()}] Command: ${pythonCmd} ${cmd.join(" ")}\n`);
   const startTime = Date.now();
 
-  const proc = spawn(pythonCmd, cmd, { cwd: tmpDir });
+  const binDir = path.resolve(workspaceRoot, "backend/bin");
+  const spawnEnv = {
+    ...process.env,
+    PATH: `${binDir}:${process.env.PATH ?? ""}`,
+  };
+  const proc = spawn(pythonCmd, cmd, { cwd: tmpDir, env: spawnEnv });
   runningProcesses[jobId] = proc;
 
   let progress = 10;
